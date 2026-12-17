@@ -1,0 +1,240 @@
+// Tests de la livraison de l'e-book, sans réseau : Supabase et Resend sont simulés.
+// Lancer avec : npm test
+
+import { test, beforeEach } from 'node:test';
+import assert from 'node:assert/strict';
+import { createHmac, randomUUID } from 'node:crypto';
+
+process.env.STRIPE_WEBHOOK_SECRET = 'whsec_test_secret';
+process.env.SUPABASE_URL = 'https://fake.supabase.test';
+process.env.SUPABASE_SECRET_KEY = 'sb_secret_test';
+process.env.RESEND_API_KEY = 're_test';
+process.env.SITE_URL = 'https://livre.test';
+
+const { default: webhook } = await import('../api/stripe-webhook.js');
+const { default: telecharger } = await import('../api/telecharger.js');
+const { verifyStripeSignature } = await import('../api/_lib/stripe.js');
+
+let rows;
+let emails;
+let resendStatus;
+
+beforeEach(() => {
+  rows = [];
+  emails = [];
+  resendStatus = 200;
+  delete process.env.STRIPE_PAYMENT_LINK_ID;
+});
+
+// Faux serveurs : PostgREST (table book_purchases), Storage (lien signé) et Resend.
+globalThis.fetch = async (input, init = {}) => {
+  const request = new Request(input, init);
+  const url = new URL(request.url);
+  const body = ['GET', 'HEAD'].includes(request.method) ? null : await request.text();
+
+  if (url.host === 'api.resend.com') {
+    assert.equal(request.headers.get('authorization'), 'Bearer re_test');
+    emails.push({ ...JSON.parse(body), idempotencyKey: request.headers.get('idempotency-key') });
+    if (resendStatus !== 200) return Response.json({ message: 'boom' }, { status: resendStatus });
+    return Response.json({ id: 'email_123' });
+  }
+
+  assert.equal(url.host, 'fake.supabase.test');
+  assert.equal(request.headers.get('apikey'), 'sb_secret_test');
+
+  if (url.pathname === '/rest/v1/book_purchases') {
+    const filter = [...url.searchParams].find(([, value]) => value.startsWith('eq.'));
+    const match = (row) => !filter || String(row[filter[0]]) === filter[1].slice(3);
+
+    if (request.method === 'POST') {
+      const row = JSON.parse(body);
+      assert.equal(url.searchParams.get('on_conflict'), 'stripe_session_id');
+      assert.match(request.headers.get('prefer'), /resolution=ignore-duplicates/);
+      if (!rows.some((r) => r.stripe_session_id === row.stripe_session_id)) {
+        rows.push({ id: randomUUID(), download_token: randomUUID(), download_count: 0, email_sent_at: null, ...row });
+      }
+      return new Response(null, { status: 201 });
+    }
+    if (request.method === 'GET') {
+      const found = rows.filter(match);
+      if (request.headers.get('accept')?.includes('vnd.pgrst.object')) {
+        if (found.length !== 1) return Response.json({ code: 'PGRST116', message: 'no rows' }, { status: 406 });
+        return Response.json(found[0]);
+      }
+      return Response.json(found);
+    }
+    if (request.method === 'PATCH') {
+      rows.filter(match).forEach((row) => Object.assign(row, JSON.parse(body)));
+      return new Response(null, { status: 204 });
+    }
+  }
+
+  if (url.pathname === '/storage/v1/object/sign/ebooks/absorber-l-ia.pdf' && request.method === 'POST') {
+    assert.equal(JSON.parse(body).expiresIn, 60);
+    return Response.json({ signedURL: '/object/sign/ebooks/absorber-l-ia.pdf?token=signed' });
+  }
+
+  throw new Error(`Appel inattendu : ${request.method} ${url}`);
+};
+
+function stripeRequest(event, { secret = 'whsec_test_secret', timestamp = Math.floor(Date.now() / 1000) } = {}) {
+  const body = JSON.stringify(event);
+  const signature = createHmac('sha256', secret).update(`${timestamp}.${body}`).digest('hex');
+  return new Request('https://livre.test/api/stripe-webhook', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'stripe-signature': `t=${timestamp},v1=${signature},v0=ignored` },
+    body,
+  });
+}
+
+const paidEvent = (overrides = {}) => ({
+  id: 'evt_1',
+  type: 'checkout.session.completed',
+  livemode: true,
+  data: {
+    object: {
+      id: 'cs_live_abc',
+      mode: 'payment',
+      payment_status: 'paid',
+      payment_link: 'plink_book',
+      amount_total: 1266,
+      currency: 'eur',
+      customer_details: { email: 'Dirigeante@Exemple.fr', name: 'Claire Martin' },
+      ...overrides,
+    },
+  },
+});
+
+test('signature : accepte une signature valide, refuse le reste', () => {
+  const body = Buffer.from('{"a":"é"}');
+  const t = 1_800_000_000;
+  const good = createHmac('sha256', 's').update(`${t}.`).update(body).digest('hex');
+  const now = t * 1000;
+  assert.deepEqual(verifyStripeSignature(body, `t=${t},v1=${good}`, 's', { now }), { ok: true });
+  assert.equal(verifyStripeSignature(body, `t=${t},v1=${'0'.repeat(64)},v1=${good}`, 's', { now }).ok, true);
+  assert.equal(verifyStripeSignature(body, `t=${t},v1=${good}`, 'autre', { now }).ok, false);
+  assert.equal(verifyStripeSignature(Buffer.from('{}'), `t=${t},v1=${good}`, 's', { now }).ok, false);
+  assert.equal(verifyStripeSignature(body, `t=${t},v1=${good}`, 's', { now: now + 301_000 }).reason, 'timestamp outside tolerance');
+  assert.equal(verifyStripeSignature(body, null, 's', { now }).ok, false);
+  assert.equal(verifyStripeSignature(body, 'v1=abc', 's', { now }).ok, false);
+});
+
+test('paiement : enregistre l\'acheteur et envoie l\'e-mail avec son lien personnel', async () => {
+  const response = await webhook.fetch(stripeRequest(paidEvent()));
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { received: true, delivered: 'sent' });
+
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].email, 'dirigeante@exemple.fr');
+  assert.equal(rows[0].name, 'Claire Martin');
+  assert.equal(rows[0].amount_total, 1266);
+  assert.ok(rows[0].email_sent_at);
+  assert.equal(rows[0].email_id, 'email_123');
+
+  assert.equal(emails.length, 1);
+  const [email] = emails;
+  assert.deepEqual(email.to, ['dirigeante@exemple.fr']);
+  assert.equal(email.from, 'Franck Bennardi <hello@aito.ceo>');
+  assert.equal(email.reply_to, 'hello@aito.ceo');
+  assert.equal(email.idempotencyKey, 'ebook/cs_live_abc');
+  const link = `https://livre.test/api/telecharger?t=${rows[0].download_token}`;
+  assert.ok(email.html.includes(link));
+  assert.ok(email.text.includes(link));
+  assert.ok(email.html.includes('https://wa.me/33631480011'));
+  assert.ok(email.text.includes('06 31 48 00 11'));
+});
+
+test('paiement rejoué par Stripe : un seul enregistrement, un seul e-mail', async () => {
+  await webhook.fetch(stripeRequest(paidEvent()));
+  const again = await webhook.fetch(stripeRequest(paidEvent()));
+  assert.deepEqual(await again.json(), { received: true, delivered: 'already' });
+  assert.equal(rows.length, 1);
+  assert.equal(emails.length, 1);
+});
+
+test('e-mail en échec : erreur 500 pour que Stripe réessaie, puis livraison au second passage', async () => {
+  resendStatus = 500;
+  const failed = await webhook.fetch(stripeRequest(paidEvent()));
+  assert.equal(failed.status, 500);
+  assert.equal(rows[0].email_sent_at, null);
+
+  resendStatus = 200;
+  const retried = await webhook.fetch(stripeRequest(paidEvent()));
+  assert.deepEqual(await retried.json(), { received: true, delivered: 'sent' });
+  assert.equal(rows.length, 1);
+  assert.equal(emails[0].idempotencyKey, emails[1].idempotencyKey);
+});
+
+test('requêtes refusées ou ignorées', async () => {
+  const badSignature = await webhook.fetch(stripeRequest(paidEvent(), { secret: 'whsec_autre' }));
+  assert.equal(badSignature.status, 400);
+
+  const tooOld = await webhook.fetch(stripeRequest(paidEvent(), { timestamp: Math.floor(Date.now() / 1000) - 3600 }));
+  assert.equal(tooOld.status, 400);
+
+  const get = await webhook.fetch(new Request('https://livre.test/api/stripe-webhook'));
+  assert.equal(get.status, 405);
+
+  const otherEvent = await webhook.fetch(stripeRequest({ id: 'evt_2', type: 'payment_intent.succeeded', data: { object: {} } }));
+  assert.deepEqual(await otherEvent.json(), { received: true, ignored: 'event_type' });
+
+  const unpaid = await webhook.fetch(stripeRequest(paidEvent({ payment_status: 'unpaid' })));
+  assert.deepEqual(await unpaid.json(), { received: true, ignored: 'not_paid' });
+
+  process.env.STRIPE_PAYMENT_LINK_ID = 'plink_autre';
+  const otherProduct = await webhook.fetch(stripeRequest(paidEvent()));
+  assert.deepEqual(await otherProduct.json(), { received: true, ignored: 'other_product' });
+
+  assert.equal(rows.length, 0);
+  assert.equal(emails.length, 0);
+});
+
+test('paiement différé : livré à la confirmation, code promo à 100 % livré aussi', async () => {
+  const asyncPaid = { ...paidEvent(), type: 'checkout.session.async_payment_succeeded' };
+  assert.deepEqual(await (await webhook.fetch(stripeRequest(asyncPaid))).json(), { received: true, delivered: 'sent' });
+
+  const free = paidEvent({ id: 'cs_live_free', payment_status: 'no_payment_required', amount_total: 0 });
+  assert.deepEqual(await (await webhook.fetch(stripeRequest(free))).json(), { received: true, delivered: 'sent' });
+  assert.equal(rows.length, 2);
+});
+
+test('téléchargement : la page ne compte pas, le bouton redirige vers un lien signé', async () => {
+  await webhook.fetch(stripeRequest(paidEvent()));
+  const token = rows[0].download_token;
+  const url = `https://livre.test/api/telecharger?t=${token}`;
+
+  const pageResponse = await telecharger.fetch(new Request(url));
+  assert.equal(pageResponse.status, 200);
+  assert.equal(pageResponse.headers.get('cache-control'), 'no-store');
+  const html = await pageResponse.text();
+  assert.ok(html.includes(`<form method="post" action="/api/telecharger?t=${token}">`));
+  assert.equal(rows[0].download_count, 0);
+
+  const download = await telecharger.fetch(new Request(url, { method: 'POST' }));
+  assert.equal(download.status, 303);
+  const location = new URL(download.headers.get('location'));
+  assert.equal(location.origin + location.pathname, 'https://fake.supabase.test/storage/v1/object/sign/ebooks/absorber-l-ia.pdf');
+  assert.equal(location.searchParams.get('token'), 'signed');
+  assert.equal(location.searchParams.get('download'), 'Absorber-l-IA-Franck-Bennardi.pdf');
+  assert.equal(rows[0].download_count, 1);
+  assert.ok(rows[0].last_download_at);
+});
+
+test('téléchargement : jeton invalide, inconnu, ou limite atteinte', async () => {
+  const malformed = await telecharger.fetch(new Request('https://livre.test/api/telecharger?t=abc'));
+  assert.equal(malformed.status, 404);
+  const missing = await telecharger.fetch(new Request('https://livre.test/api/telecharger'));
+  assert.equal(missing.status, 404);
+  const unknown = await telecharger.fetch(new Request(`https://livre.test/api/telecharger?t=${randomUUID()}`));
+  assert.equal(unknown.status, 404);
+
+  await webhook.fetch(stripeRequest(paidEvent()));
+  rows[0].download_count = 10;
+  const url = `https://livre.test/api/telecharger?t=${rows[0].download_token}`;
+  assert.equal((await telecharger.fetch(new Request(url))).status, 403);
+  assert.equal((await telecharger.fetch(new Request(url, { method: 'POST' }))).status, 403);
+  assert.equal(rows[0].download_count, 10);
+
+  const put = await telecharger.fetch(new Request(url, { method: 'PUT' }));
+  assert.equal(put.status, 405);
+});
