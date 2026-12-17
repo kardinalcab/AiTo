@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Absorber l'IA, le livre</title>
+<meta name="description" content="Absorber l'IA, le livre de Franck Bennardi pour les dirigeants. Préface d'Eric Chaniot. E-book de 82 pages, 12 € HT (12,66 € TTC) jusqu'au 27 janvier 2027, puis 27 € TTC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* Plan : la charte de la couverture devient la page. Papier lavande pour le livre,
+   nuit pour le constat et la commande. La bande dégradée de la couverture, avec son
+   soleil orange, sépare le livre du constat. L'orange est réservé au soleil et aux
+   boutons de commande. Page à thème unique, par choix. */
+:root{
+  color-scheme: light;
+  --paper:#EFEEF4;
+  --paper-2:#F9F8FC;
+  --night:#131530;
+  --night-2:#1D1F48;
+  --lav:#9D98DE;
+  --indigo:#4A40AE;
+  --sun:#E6A63A;
+  --ink-soft:#4B4D6B;
+  --line:rgba(19,21,48,.16);
+  --line-inv:rgba(157,152,222,.3);
+  --ok:#45B886;
+  --wip:#E6A63A;
+  --ko:#E2625C;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --gutter:20px;
+  --max:1120px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--night);font-family:var(--body);font-size:1.125rem;line-height:1.55}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{text-wrap:balance}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter)}
+.mono{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
+.display{font-family:var(--display);font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.005em}
+
+/* En-tête */
+.top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{font-family:var(--display);font-stretch:125%;font-weight:700;font-size:1.35rem;letter-spacing:.01em;text-decoration:none}
+.top nav{display:none;gap:28px}
+.top nav a{text-decoration:none;color:var(--ink-soft)}
+.top nav a:hover{color:var(--night)}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-family:var(--display);font-stretch:100%;font-weight:700;font-size:1rem;text-decoration:none;padding:.95em 1.5em;border-radius:3px;background:var(--sun);color:var(--night);border:2px solid var(--sun);transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(19,21,48,.25)}
+.btn .sep{opacity:.5}
+.btn.small{font-size:.875rem;padding:.6em 1em}
+.btn.ghost{background:transparent;border-color:var(--night);color:var(--night)}
+.btn.ghost:hover{box-shadow:none;background:var(--night);color:var(--paper)}
+
+/* Hero */
+.hero{padding:14px 0 8px}
+.hero .wrap{display:grid;gap:24px}
+.hero .wrap > *{min-width:0}
+.hero .eyebrow{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;color:var(--indigo)}
+.chip{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;background:var(--night);color:var(--paper);padding:.35em .7em;border-radius:2px}
+.hero h1{font-size:clamp(2.5rem,12.5vw,6rem);margin-top:18px;overflow-wrap:break-word}
+.hero h1 em{font-style:normal;color:var(--lav)}
+.hero .lead{font-size:1.2rem;max-width:34em;margin-top:22px;color:var(--night)}
+.hero .foreword{display:grid;gap:2px;margin-top:20px;padding-left:14px;border-left:3px solid var(--lav);font-size:.95rem;color:var(--ink-soft)}
+.hero .foreword .mono{font-size:.6875rem;color:var(--indigo)}
+.hero .foreword b{font-family:var(--display);font-stretch:100%;font-weight:700;font-size:1.1rem;color:var(--night)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero .note{font-size:.95rem;color:var(--ink-soft);margin-top:14px;max-width:32em}
+.hero figure{justify-self:center;max-width:340px;width:100%;order:-1}
+
+/* Calendrier de lancement : la bande de la couverture */
+.launch{background:var(--night)}
+.band{position:relative;height:46px;background:linear-gradient(90deg,#1A1C44 0%,#3A358C 30%,#5448BC 52%,#9D98DE 76%,#E4E2F0 100%)}
+.band .sun{--p:.78;position:absolute;top:50%;left:calc(12px + (100% - 58px) * var(--p));width:34px;height:34px;margin-top:-17px;border-radius:50%;background:var(--sun);}
+
+/* Sections */
+section{padding:64px 0}
+.dark{background:var(--night);color:var(--paper)}
+.light2{background:var(--paper-2)}
+.kicker{color:var(--indigo);margin-bottom:14px}
+.dark .kicker{color:var(--lav)}
+h2{font-family:var(--display);font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.95;font-size:clamp(2.2rem,8vw,3.9rem)}
+.prose{max-width:36em}
+.prose p+p{margin-top:1em}
+
+/* Constat */
+.gap{padding-top:56px}
+.gap .wrap{display:grid;gap:40px}
+.stat{display:grid;gap:10px}
+.stat .n{font-family:var(--display);font-stretch:62%;font-weight:900;font-size:clamp(6rem,30vw,12rem);line-height:.8;color:var(--lav)}
+.stat p:not(.mono){font-size:1.3rem;line-height:1.35;max-width:20em}
+.stat cite{font-style:normal;color:var(--lav)}
+.versus{display:grid;gap:18px}
+.versus > div{border-top:1px solid var(--line-inv);padding-top:18px}
+.versus h3{font-family:var(--display);font-stretch:100%;font-weight:700;font-size:1.25rem;margin-bottom:12px}
+.versus .a h3,.versus .a li{color:#B9B7D6}
+.versus .b h3{color:var(--paper)}
+.versus li{position:relative;padding-left:1.3em;margin-top:8px}
+.versus li::before{content:"–";position:absolute;left:0}
+.versus .b li::before{color:var(--sun)}
+
+/* Dans le livre */
+.inside .wrap{display:grid;gap:44px}
+.tools{display:grid;gap:0;border-top:2px solid var(--night)}
+.tools li{display:grid;gap:6px;padding:20px 0;border-bottom:1px solid var(--line)}
+.tools h3{font-family:var(--display);font-stretch:100%;font-weight:700;font-size:1.3rem}
+.tools p{color:var(--ink-soft);max-width:36em}
+
+.map{background:var(--night);color:var(--paper);border-radius:4px;padding:22px 18px 18px}
+.map-grid{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line-inv)}
+.quad{padding:16px 14px;display:grid;gap:12px}
+.quad:nth-child(odd){border-right:1px solid var(--line-inv)}
+.quad:nth-child(-n+2){border-bottom:1px solid var(--line-inv)}
+.quad .mono{font-size:.6875rem;color:var(--paper)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.kpis i{display:block;height:22px;border-radius:2px}
+.ok{background:var(--ok)}.wip{background:var(--wip)}.ko{background:var(--ko)}
+.map figcaption{margin-top:14px;display:grid;gap:10px;font-size:.95rem;color:#C9C7E6}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--mono);font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;color:var(--paper)}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:2px;display:inline-block}
+
+.toc{display:grid;gap:22px}
+.toc ol{display:grid;gap:0;border-top:2px solid var(--night)}
+.toc li{display:grid;grid-template-columns:3.2rem 1fr;align-items:baseline;gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
+.toc li span{font-family:var(--mono);font-size:.8125rem;color:var(--indigo);letter-spacing:.08em}
+.toc li b{font-family:var(--display);font-stretch:100%;font-weight:700;font-size:1.2rem}
+.toc li small{grid-column:2;font-size:.95rem;color:var(--ink-soft)}
+.facts{display:flex;flex-wrap:wrap;gap:8px}
+.facts span{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--night);padding:.4em .7em;border-radius:2px}
+
+.aside{display:grid;gap:36px}
+.pref{border-top:2px solid var(--night);padding-top:18px;display:grid;gap:8px;max-width:36em}
+.pref .kicker{margin-bottom:4px}
+.pref h3{font-family:var(--display);font-stretch:100%;font-weight:700;font-size:1.3rem}
+.pref .title{font-family:var(--mono);font-size:.75rem;letter-spacing:.04em;color:var(--indigo)}
+.pref .fine{font-size:.9rem;color:var(--ink-soft);font-style:italic}
+
+/* Auteur */
+.author .wrap{display:grid;gap:30px}
+.author figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.author .role{font-family:var(--display);font-stretch:100%;font-weight:600;font-size:1.15rem;color:var(--indigo);margin:10px 0 20px}
+
+/* Commander */
+.order .wrap{display:grid;gap:34px;align-items:center}
+.order figure{max-width:240px}
+.order figure img{border-radius:3px;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;margin:18px 0 6px}
+.price .big{font-family:var(--display);font-stretch:62%;font-weight:900;font-size:clamp(4.6rem,20vw,7rem);line-height:.85;color:var(--paper)}
+.price .ttc{font-family:var(--mono);font-size:.8125rem;letter-spacing:.06em;color:var(--lav)}
+.promo{margin-top:16px;padding-left:14px;border-left:3px solid var(--sun);max-width:30em;color:var(--paper)}
+.terms{margin:22px 0 28px;border-top:1px solid var(--line-inv)}
+.terms sup{font-size:.65em;line-height:0}
+.terms li{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line-inv)}
+.terms li > span{font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lav);padding-top:.35em}
+.order .mail{margin-top:16px;font-size:.95rem;color:#C9C7E6}
+.order .mail a{color:var(--paper)}
+
+/* Pied */
+footer{background:var(--night);color:#C9C7E6;border-top:1px solid var(--line-inv);padding:28px 0 36px;font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+footer .brand{color:var(--paper)}
+footer .id{display:flex;align-items:center;gap:14px}
+.squares{display:grid;grid-template-columns:repeat(2,13px);gap:4px}
+.squares i{width:13px;height:13px;border:1.5px solid var(--lav)}
+.squares i:nth-child(2){background:var(--lav)}
+footer .mono{font-size:.6875rem;color:var(--lav)}
+
+@media (min-width:860px){
+  :root{--gutter:40px}
+  body{font-size:1.1875rem}
+  .top nav{display:flex}
+  .hero{padding:56px 0 20px}
+  .hero .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;gap:40px}
+  .hero figure{max-width:none;order:0}
+  .hero h1{font-size:clamp(3rem,6.6vw,5.6rem)}
+  section{padding:104px 0}
+  .gap{padding-top:96px}
+  .gap .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:start}
+  .versus{grid-template-columns:1fr 1fr;gap:36px}
+  .inside .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px 80px;align-items:start}
+  .inside .head{grid-column:1/-1}
+  .map{padding:30px 28px 24px}
+  .quad{padding:22px 20px}
+  .kpis i{height:30px}
+  .author .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:center}
+  .order .wrap{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:80px}
+  .order figure{max-width:340px;justify-self:end}
+  .terms li{grid-template-columns:9.5rem minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#haut" aria-label="AiTo, haut de page">AiTo</a>
+    <nav class="mono" aria-label="Sections">
+      <a href="#constat">Le constat</a>
+      <a href="#livre">Le livre</a>
+      <a href="#auteur">L'auteur</a>
+    </nav>
+    <a class="btn small" data-buy href="https://buy.stripe.com/aFa00javFcjS6sE4OJao802" rel="noopener">Commander</a>
+  </div>
+</header>
+
+<main id="haut">
+
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow mono"><span>Le livre de Franck Bennardi</span><span class="chip">Disponible</span></p>
+        <h1 class="display">L'IA va plus vite que <em>votre organisation.</em></h1>
+        <p class="lead"><strong>Absorber l'IA</strong> s'adresse aux dirigeants. Le livre donne une méthode pour transformer le travail, et une carte pour mesurer ce qui change vraiment dans l'entreprise&nbsp;: la Gap Map.</p>
+        <p class="foreword"><span class="mono">Préface</span><b>Eric Chaniot</b><span>VP &amp; GM AI Transformation, Executive Advisor, Microsoft</span></p>
+        <p class="cta">
+          <a class="btn" data-buy href="https://buy.stripe.com/aFa00javFcjS6sE4OJao802" rel="noopener">Commander<span class="sep">·</span>12&nbsp;€&nbsp;HT</a>
+          <a class="btn ghost" href="#livre">Voir le sommaire</a>
+        </p>
+        <p class="note">Soit 1&nbsp;€&nbsp;HT par mois sur un an. Offre promotionnelle à 12,66&nbsp;€&nbsp;TTC jusqu'au 27&nbsp;janvier&nbsp;2027, puis 27&nbsp;€&nbsp;TTC.</p>
+      </div>
+      <figure>
+        <img src="livre-3d.jpg" width="900" height="1236" alt="Couverture du livre Absorber l'IA, de Franck Bennardi : Transformer votre entreprise avec la méthode AiTo et la Gap Map">
+      </figure>
+    </div>
+  </div>
+
+  <div class="launch" aria-hidden="true">
+    <div class="band"><span class="sun"></span></div>
+  </div>
+
+  <section class="dark gap" id="constat">
+    <div class="wrap">
+      <div class="stat">
+        <p class="mono kicker">Le constat</p>
+        <div class="n" aria-hidden="true">74&nbsp;%</div>
+        <p><span class="sr">74&nbsp;% </span>des entreprises peinent à tirer une valeur réelle de l'IA et à la déployer à l'échelle.</p>
+        <cite class="mono">BCG, Where's the Value in AI?, 2024</cite>
+      </div>
+      <div>
+        <div class="prose">
+          <h2>L'AI Absorption</h2>
+          <p style="margin-top:22px">La technologie est rarement en cause. Les outils sont achetés, les licences distribuées, les pilotes lancés. Le travail, lui, reste organisé comme avant.</p>
+          <p>Le livre donne un nom à ce qui manque&nbsp;: l'AI Absorption. Faire entrer l'IA dans le travail lui-même, jusqu'à ce que le client voie la différence. Il montre comment la mesurer, puis comment la conduire.</p>
+        </div>
+        <div class="versus" style="margin-top:36px">
+          <div class="a">
+            <h3>Adopter l'IA</h3>
+            <ul>
+              <li>Équiper les équipes en outils</li>
+              <li>Confier le sujet à l'IT et aux fonctions support</li>
+              <li>Enchaîner les pilotes</li>
+              <li>Compter les licences et les usages</li>
+            </ul>
+          </div>
+          <div class="b">
+            <h3>Absorber l'IA</h3>
+            <ul>
+              <li>Réorganiser le travail, tâche par tâche</li>
+              <li>Commencer par les métiers et la relation client</li>
+              <li>Livrer en conditions réelles, par cycles courts</li>
+              <li>Mesurer l'effet sur la finance, le business, les opérations et les équipes</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="inside" id="livre">
+    <div class="wrap">
+      <div class="head">
+        <p class="mono kicker">Dans le livre</p>
+        <h2>Une méthode, un plan du travail, une carte</h2>
+      </div>
+
+      <ul class="tools">
+        <li>
+          <h3>La méthode AiTo</h3>
+          <p>Quatre gestes, répétés processus après processus&nbsp;: cadrer, livrer, accompagner, mesurer. Des cycles courts, en conditions réelles, sans phase pilote.</p>
+        </li>
+        <li>
+          <h3>Le work chart</h3>
+          <p>Le travail représenté tâche par tâche, entre humains et agents. Il complète l'organigramme, qui dit seulement qui rend compte à qui.</p>
+        </li>
+        <li>
+          <h3>La Gap Map</h3>
+          <p>Le tableau de bord de l'absorption, sur une page&nbsp;: vingt indicateurs, quatre dimensions, trois couleurs. L'indice d'absorption résume la carte en un chiffre.</p>
+        </li>
+      </ul>
+
+      <figure class="map">
+        <div class="map-grid" role="img" aria-label="Exemple de Gap Map : quatre quadrants Finance, Business, Opérations et People, cinq indicateurs chacun, colorés en vert, orange ou rouge">
+          <div class="quad"><span class="mono">Finance</span><div class="kpis"><i class="ok"></i><i class="ok"></i><i class="wip"></i><i class="ko"></i><i class="wip"></i></div></div>
+          <div class="quad"><span class="mono">Business</span><div class="kpis"><i class="wip"></i><i class="ok"></i><i class="wip"></i><i class="wip"></i><i class="ko"></i></div></div>
+          <div class="quad"><span class="mono">Opérations</span><div class="kpis"><i class="ok"></i><i class="wip"></i><i class="ko"></i><i class="wip"></i><i class="wip"></i></div></div>
+          <div class="quad"><span class="mono">People</span><div class="kpis"><i class="wip"></i><i class="ko"></i><i class="ok"></i><i class="ko"></i><i class="wip"></i></div></div>
+        </div>
+        <figcaption>
+          <div class="legend">
+            <span><i class="ok"></i>Cible atteinte</span>
+            <span><i class="wip"></i>Chantiers ouverts</span>
+            <span><i class="ko"></i>Rien n'est lancé</span>
+          </div>
+          <span>Exemple fictif d'une Gap Map. Indice d'absorption&nbsp;: 0,50.</span>
+        </figcaption>
+      </figure>
+
+      <div class="toc">
+        <ol>
+          <li><span>—</span><b>Préface</b><small>Par Eric Chaniot.</small></li>
+          <li><span>I</span><b>Comprendre l'écart</b></li>
+          <li><span>II</span><b>La méthode AiTo</b></li>
+          <li><span>III</span><b>La Gap Map</b><small>Un chapitre par dimension&nbsp;: Finance, Business, Opérations, People.</small></li>
+          <li><span>IV</span><b>Passer à l'action</b><small>Avec un chapitre sur l'adaptation à la taille de l'entreprise.</small></li>
+        </ol>
+        <div class="facts"><span>4 parties</span><span>17 chapitres</span><span>82 pages</span><span>Annexes et glossaire</span></div>
+        <p><a class="btn" data-buy href="https://buy.stripe.com/aFa00javFcjS6sE4OJao802" rel="noopener">Commander<span class="sep">·</span>12&nbsp;€&nbsp;HT</a></p>
+      </div>
+
+      <div class="aside">
+        <div class="pref">
+          <p class="mono kicker">La préface</p>
+          <h3>Eric Chaniot</h3>
+          <p class="title">VP &amp; GM AI Transformation, Executive Advisor, Microsoft</p>
+          <p>Sa préface ouvre le livre sur une conviction&nbsp;: quand une transformation réussit, ce sont d'abord des personnes qui la réussissent.</p>
+          <p class="fine">Il s'exprime ici à titre personnel.</p>
+        </div>
+        <div class="prose">
+          <p class="mono kicker">Pour qui</p>
+          <p>Pour les dirigeantes, les dirigeants et les DRH qui veulent vraiment transformer leur entreprise, quelle que soit sa taille. La méthode s'applique partout où la performance se lit sur quatre plans&nbsp;: la finance, le business, les opérations et les équipes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light2 author" id="auteur">
+    <div class="wrap">
+      <figure>
+        <img src="franck-bennardi-portrait.jpg" width="864" height="1080" alt="Portrait de Franck Bennardi">
+      </figure>
+      <div class="prose">
+        <p class="mono kicker">L'auteur</p>
+        <h2>Franck Bennardi</h2>
+        <p class="role">Inventeur de la méthode AiTo et de la Gap Map</p>
+        <p>Franck Bennardi est entrepreneur tech. Au début des années 2000, il est vice-président des ventes de Vision Objects, l'éditeur de la reconnaissance d'écriture MyScript. En 2002, à San Francisco, il crée Easyworld, société européenne de conseil au service de sociétés technologiques américaines cotées au Nasdaq. Depuis 2004, il travaille avec l'Inde, à Bangalore, sur des programmes de transformation digitale.</p>
+        <p>Vient ensuite Nanoledge, spin-off du CNRS dans les nanotechnologies, industrialisée depuis Montréal puis cédée à un groupe de chimie de spécialité. De 2010 à 2023, il opère des start-up entre Monaco, Sophia Antipolis et Paris.</p>
+        <p>Aujourd'hui consultant en gestion privée au cabinet d'affaires KARDINAL, il invente à Nice, en 2026, la méthode AiTo et la Gap Map.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark order" id="commander">
+    <div class="wrap">
+      <figure>
+        <img src="couverture.jpg" width="640" height="957" alt="Couverture à plat du livre Absorber l'IA">
+      </figure>
+      <div>
+        <p class="mono kicker">E-book · Offre promotionnelle</p>
+        <h2>Absorber l'IA</h2>
+        <div class="price">
+          <span class="big">12&nbsp;€&nbsp;HT</span>
+          <span class="ttc">soit 12,66&nbsp;€&nbsp;TTC (TVA 5,5&nbsp;%)</span>
+        </div>
+        <p class="promo">Offre promotionnelle à 12,66&nbsp;€&nbsp;TTC jusqu'au 27&nbsp;janvier&nbsp;2027. Le tarif passera ensuite à 27&nbsp;€&nbsp;TTC.</p>
+        <ul class="terms">
+          <li><span>Par mois</span>1&nbsp;€&nbsp;HT, sur un an</li>
+          <li><span>Auteur</span>Franck Bennardi</li>
+          <li><span>Préface</span>Eric Chaniot</li>
+          <li><span>Format</span>E-book, 82 pages, en français</li>
+          <li><span>Disponible</span><div>Depuis le 14 décembre 2026, version e-book</div></li>
+          <li><span>Papier</span><div>Prochainement, au 1<sup>er</sup>&nbsp;trimestre 2027, en librairie en ligne et dans quelques librairies spécialisées tech</div></li>
+        </ul>
+        <a class="btn" data-buy href="https://buy.stripe.com/aFa00javFcjS6sE4OJao802" rel="noopener">Commander<span class="sep">·</span>12&nbsp;€&nbsp;HT</a>
+        <p class="mail">Paiement sécurisé par Stripe. Une question&nbsp;? <a href="mailto:hello@aito.ceo">hello@aito.ceo</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="id">
+      <div class="squares" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div><span class="brand">AiTo</span><br><span class="mono">Transforming Organisations</span></div>
+    </div>
+    <div>Nice, France 🇫🇷 · <a href="https://www.aito.ceo">www.aito.ceo</a> · <a href="mailto:hello@aito.ceo">hello@aito.ceo</a></div>
+    <div>© 2026 Franck Bennardi</div>
+  </div>
+</footer>
+
+<style>.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
+</body>
+</html>
