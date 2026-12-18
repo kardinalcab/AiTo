@@ -94,9 +94,10 @@ export default {
       return json({ error: 'email' }, 500);
     }
 
+    const sentAt = new Date().toISOString();
     const { error: updateError } = await db
       .from('book_purchases')
-      .update({ email_sent_at: new Date().toISOString(), email_id: sent.id })
+      .update({ email_sent_at: sentAt, email_id: sent.id, ...(sent.copied ? { owner_copy_sent_at: sentAt } : {}) })
       .eq('id', purchase.id);
     if (updateError) console.error(`Achat ${session.id} livré, mais non marqué comme envoyé : ${updateError.message}`);
 

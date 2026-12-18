@@ -46,6 +46,10 @@ Dans Vercel (projet `le-livre-absorber-ia`, variables d'environnement, Productio
 | `RESEND_API_KEY` | clé d'API Resend (`re_...`) |
 | `STRIPE_PAYMENT_LINK_ID` | facultatif : identifiant `plink_...` du lien de paiement du livre, pour ignorer les autres ventes du compte Stripe |
 
+Copie de chaque e-mail client : la variable `EMAIL_BCC` (aujourd'hui `hello@aito.ceo`) reçoit en copie cachée
+chaque e-mail de livraison. La copie contient le lien personnel du client : cliquer sur son bouton consomme
+un de ses téléchargements.
+
 Variables facultatives, avec leurs valeurs par défaut : `EMAIL_FROM` (`Franck Bennardi <hello@aito.ceo>`),
 `EMAIL_REPLY_TO` (`hello@aito.ceo`), `EBOOK_PATH` (`absorber-l-ia.pdf`), `SITE_URL`, `SUPABASE_URL`.
 
@@ -56,5 +60,5 @@ Un redéploiement est nécessaire après toute modification des variables.
 - Acheteurs : table `book_purchases` dans Supabase (e-mail, date, envoi de l'e-mail, nombre de téléchargements)
 - Renvoyer un exemplaire : le lien de l'acheteur est `/api/telecharger?t=` suivi de son `download_token`
 - Si un e-mail n'est pas parti, Stripe rejoue l'événement automatiquement ; il peut aussi être renvoyé depuis le tableau de bord Stripe
-- Rattrapage : ouvrir `/api/relance` envoie l'e-mail à tous les achats enregistrés qui ne l'ont pas encore reçu (`email_sent_at` vide), une seule fois chacun ; la réponse donne le nombre d'envois réussis et échoués
+- Rattrapage : ouvrir `/api/relance` envoie l'e-mail à tous les achats enregistrés qui ne l'ont pas encore reçu (`email_sent_at` vide), une seule fois chacun, puis adresse à `EMAIL_BCC` la copie des e-mails déjà envoyés dont elle n'a pas de copie ; la réponse donne le nombre d'envois réussis, échoués et de copies
 - Les journaux d'erreur sont dans Vercel (conservés une heure avec l'offre Hobby)

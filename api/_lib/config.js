@@ -28,6 +28,10 @@ export const config = {
   get emailReplyTo() {
     return env('EMAIL_REPLY_TO') || 'hello@aito.ceo';
   },
+  /** Optionnel : adresse qui reçoit une copie cachée de chaque e-mail de livraison (historique clients). */
+  get emailBcc() {
+    return env('EMAIL_BCC');
+  },
   bucket: 'ebooks',
   get ebookPath() {
     return env('EBOOK_PATH') || 'absorber-l-ia.pdf';

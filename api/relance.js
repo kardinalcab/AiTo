@@ -1,14 +1,18 @@
-// Rattrapage : envoie l'e-mail de livraison aux achats enregistrés qui ne l'ont pas reçu
-// (clé d'envoi invalide, panne du service d'e-mail au moment du paiement, etc.).
+// Rattrapage :
+// 1. envoie l'e-mail de livraison aux achats enregistrés qui ne l'ont pas reçu
+//    (clé d'envoi invalide, panne du service d'e-mail au moment du paiement, etc.) ;
+// 2. si EMAIL_BCC est renseignée, adresse à l'éditeur la copie des e-mails déjà envoyés
+//    dont il n'a pas encore reçu de copie (rien n'est renvoyé aux acheteurs).
 //
-// GET /api/relance → { pending, sent, failed }
+// GET /api/relance → { pending, sent, failed, copies }
 //
 // Sans authentification, car sans effet indésirable : seuls les acheteurs enregistrés par le
-// webhook Stripe et jamais servis sont concernés, et chacun ne reçoit l'e-mail qu'une fois.
-// La réponse ne contient que des compteurs ; le détail des erreurs va dans les journaux.
+// webhook Stripe et jamais servis sont concernés, chacun ne reçoit l'e-mail qu'une fois, et les
+// copies ne partent qu'à l'adresse de l'éditeur. La réponse ne contient que des compteurs ;
+// le détail des erreurs va dans les journaux.
 
 import { config, supabaseAdmin } from './_lib/config.js';
-import { sendDeliveryEmail } from './_lib/email.js';
+import { sendDeliveryEmail, sendOwnerCopy } from './_lib/email.js';
 
 /** Laisse au webhook le temps de terminer l'envoi d'un achat tout juste enregistré. */
 const MIN_AGE_MS = 2 * 60 * 1000;
@@ -27,6 +31,8 @@ export default {
     }
 
     const db = supabaseAdmin();
+
+    // 1. E-mails de livraison jamais partis.
     const { data: pending, error } = await db
       .from('book_purchases')
       .select('id, email, download_token, stripe_session_id')
@@ -53,15 +59,53 @@ export default {
         continue;
       }
       sent += 1;
+      const sentAt = new Date().toISOString();
       const { error: updateError } = await db
         .from('book_purchases')
-        .update({ email_sent_at: new Date().toISOString(), email_id: result.id })
+        .update({ email_sent_at: sentAt, email_id: result.id, ...(result.copied ? { owner_copy_sent_at: sentAt } : {}) })
         .eq('id', purchase.id);
       if (updateError) {
         console.error(`Relance : ${purchase.stripe_session_id} livré, mais non marqué comme envoyé : ${updateError.message}`);
       }
     }
 
-    return json({ pending: pending.length, sent, failed }, failed > 0 ? 502 : 200);
+    // 2. Copies manquantes pour l'éditeur.
+    let copies = 0;
+    if (config.emailBcc) {
+      const { data: uncopied, error: copyError } = await db
+        .from('book_purchases')
+        .select('id, email, download_token, stripe_session_id, email_sent_at')
+        .not('email_sent_at', 'is', null)
+        .is('owner_copy_sent_at', null)
+        .order('created_at')
+        .limit(BATCH_SIZE);
+      if (copyError) {
+        console.error(`Relance : lecture des copies à envoyer impossible : ${copyError.message}`);
+        return json({ error: 'database' }, 500);
+      }
+      for (const purchase of uncopied) {
+        const result = await sendOwnerCopy({
+          customerEmail: purchase.email,
+          sentAt: purchase.email_sent_at,
+          token: purchase.download_token,
+          sessionId: purchase.stripe_session_id,
+        });
+        if (!result.ok) {
+          failed += 1;
+          console.error(`Relance : copie pour ${purchase.stripe_session_id} en échec (${result.status}) : ${result.detail}`);
+          continue;
+        }
+        copies += 1;
+        const { error: updateError } = await db
+          .from('book_purchases')
+          .update({ owner_copy_sent_at: new Date().toISOString() })
+          .eq('id', purchase.id);
+        if (updateError) {
+          console.error(`Relance : copie de ${purchase.stripe_session_id} envoyée, mais non marquée : ${updateError.message}`);
+        }
+      }
+    }
+
+    return json({ pending: pending.length, sent, failed, copies }, failed > 0 ? 502 : 200);
   },
 };

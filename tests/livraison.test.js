@@ -25,6 +25,7 @@ beforeEach(() => {
   emails = [];
   resendStatus = 200;
   delete process.env.STRIPE_PAYMENT_LINK_ID;
+  delete process.env.EMAIL_BCC;
 });
 
 // Faux serveurs : PostgREST (table book_purchases), Storage (lien signé) et Resend.
@@ -49,6 +50,7 @@ globalThis.fetch = async (input, init = {}) => {
       filters.every(([column, condition]) => {
         if (condition.startsWith('eq.')) return String(row[column]) === condition.slice(3);
         if (condition === 'is.null') return row[column] === null || row[column] === undefined;
+        if (condition === 'not.is.null') return row[column] !== null && row[column] !== undefined;
         if (condition.startsWith('lt.')) return String(row[column]) < condition.slice(3);
         throw new Error(`Filtre non simulé : ${column}=${condition}`);
       });
@@ -144,6 +146,8 @@ test('paiement : enregistre l\'acheteur et envoie l\'e-mail avec son lien person
   assert.equal(email.from, 'Franck Bennardi <hello@aito.ceo>');
   assert.equal(email.reply_to, 'hello@aito.ceo');
   assert.equal(email.idempotencyKey, 'ebook/cs_live_abc');
+  assert.equal(email.bcc, undefined);
+  assert.equal(rows[0].owner_copy_sent_at, undefined);
   const link = `https://livre.test/api/telecharger?t=${rows[0].download_token}`;
   assert.ok(email.html.includes(link));
   assert.ok(email.text.includes(link));
@@ -261,7 +265,7 @@ test('relance : envoie les e-mails en attente, une seule fois, sans toucher aux 
   // Clé toujours invalide : rien n'est marqué comme envoyé, la réponse signale l'échec.
   const stillFailing = await relance.fetch(new Request('https://livre.test/api/relance'));
   assert.equal(stillFailing.status, 502);
-  assert.deepEqual(await stillFailing.json(), { pending: 2, sent: 0, failed: 2 });
+  assert.deepEqual(await stillFailing.json(), { pending: 2, sent: 0, failed: 2, copies: 0 });
   assert.ok(rows.every((row) => row.email_sent_at === null));
 
   // Clé corrigée : les deux achats anciens sont servis, l'achat tout récent est laissé au webhook.
@@ -269,7 +273,7 @@ test('relance : envoie les e-mails en attente, une seule fois, sans toucher aux 
   emails = [];
   const fixed = await relance.fetch(new Request('https://livre.test/api/relance'));
   assert.equal(fixed.status, 200);
-  assert.deepEqual(await fixed.json(), { pending: 2, sent: 2, failed: 0 });
+  assert.deepEqual(await fixed.json(), { pending: 2, sent: 2, failed: 0, copies: 0 });
   assert.deepEqual(emails.map((email) => email.to[0]), ['dirigeante@exemple.fr', 'b@exemple.fr']);
   assert.deepEqual(emails.map((email) => email.idempotencyKey), ['ebook/cs_live_abc', 'ebook/cs_live_def']);
   assert.ok(emails[0].html.includes(rows[0].download_token));
@@ -279,7 +283,7 @@ test('relance : envoie les e-mails en attente, une seule fois, sans toucher aux 
   // Second appel : plus rien à envoyer.
   emails = [];
   const again = await relance.fetch(new Request('https://livre.test/api/relance'));
-  assert.deepEqual(await again.json(), { pending: 0, sent: 0, failed: 0 });
+  assert.deepEqual(await again.json(), { pending: 0, sent: 0, failed: 0, copies: 0 });
   assert.equal(emails.length, 0);
 
   // Stripe rejoue ensuite un paiement déjà servi par la relance : pas de second e-mail.
@@ -288,4 +292,71 @@ test('relance : envoie les e-mails en attente, une seule fois, sans toucher aux 
   assert.equal(emails.length, 0);
 
   assert.equal((await relance.fetch(new Request('https://livre.test/api/relance', { method: 'DELETE' }))).status, 405);
+});
+
+test('copie cachée : chaque nouvel e-mail part aussi à l\'éditeur', async () => {
+  process.env.EMAIL_BCC = 'hello@aito.ceo';
+  const response = await webhook.fetch(stripeRequest(paidEvent()));
+  assert.deepEqual(await response.json(), { received: true, delivered: 'sent' });
+  assert.equal(emails.length, 1);
+  assert.deepEqual(emails[0].to, ['dirigeante@exemple.fr']);
+  assert.deepEqual(emails[0].bcc, ['hello@aito.ceo']);
+  assert.equal(rows[0].owner_copy_sent_at, rows[0].email_sent_at);
+
+  // Rien à rattraper ensuite.
+  emails = [];
+  const nothing = await relance.fetch(new Request('https://livre.test/api/relance'));
+  assert.deepEqual(await nothing.json(), { pending: 0, sent: 0, failed: 0, copies: 0 });
+  assert.equal(emails.length, 0);
+});
+
+test('copies d\'historique : les e-mails déjà envoyés sont copiés à l\'éditeur seul, une fois', async () => {
+  // Deux e-mails partis avant la mise en place de la copie cachée.
+  await webhook.fetch(stripeRequest(paidEvent()));
+  await webhook.fetch(stripeRequest(paidEvent({ id: 'cs_live_def', customer_details: { email: 'b@exemple.fr' } })));
+  rows[0].email_sent_at = '2026-12-18T11:11:13.887Z';
+  emails = [];
+
+  // Sans adresse de copie, la relance n'envoie rien.
+  assert.deepEqual(await (await relance.fetch(new Request('https://livre.test/api/relance'))).json(), {
+    pending: 0, sent: 0, failed: 0, copies: 0,
+  });
+  assert.equal(emails.length, 0);
+
+  process.env.EMAIL_BCC = 'hello@aito.ceo';
+  const response = await relance.fetch(new Request('https://livre.test/api/relance'));
+  assert.deepEqual(await response.json(), { pending: 0, sent: 0, failed: 0, copies: 2 });
+  assert.equal(emails.length, 2);
+  for (const email of emails) {
+    assert.deepEqual(email.to, ['hello@aito.ceo']);
+    assert.equal(email.bcc, undefined);
+  }
+  assert.equal(emails[0].subject, 'Copie (dirigeante@exemple.fr) : Merci pour votre achat : voici « Absorber l\'IA »');
+  assert.equal(emails[0].idempotencyKey, 'ebook-copy/cs_live_abc');
+  assert.ok(emails[0].text.startsWith('Copie pour votre historique : e-mail envoyé à dirigeante@exemple.fr le 18/12/2026 12:11.'));
+  assert.ok(emails[0].html.includes('e-mail envoyé à dirigeante@exemple.fr le 18/12/2026 12:11'));
+  assert.ok(emails[0].html.includes(rows[0].download_token));
+  assert.ok(emails[1].html.includes(rows[1].download_token));
+  assert.ok(rows.every((row) => row.owner_copy_sent_at));
+
+  // Second appel : aucune copie en double, aucun e-mail aux clients.
+  emails = [];
+  const again = await relance.fetch(new Request('https://livre.test/api/relance'));
+  assert.deepEqual(await again.json(), { pending: 0, sent: 0, failed: 0, copies: 0 });
+  assert.equal(emails.length, 0);
+});
+
+test('copies d\'historique : un échec d\'envoi ne marque rien et sera retenté', async () => {
+  await webhook.fetch(stripeRequest(paidEvent()));
+  process.env.EMAIL_BCC = 'hello@aito.ceo';
+  resendStatus = 500;
+  const failedResponse = await relance.fetch(new Request('https://livre.test/api/relance'));
+  assert.equal(failedResponse.status, 502);
+  assert.deepEqual(await failedResponse.json(), { pending: 0, sent: 0, failed: 1, copies: 0 });
+  assert.equal(rows[0].owner_copy_sent_at, undefined);
+
+  resendStatus = 200;
+  assert.deepEqual(await (await relance.fetch(new Request('https://livre.test/api/relance'))).json(), {
+    pending: 0, sent: 0, failed: 0, copies: 1,
+  });
 });

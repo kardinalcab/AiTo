@@ -9,14 +9,22 @@ const CONTENTS = [
   'le nouveau rôle du DRH dans une entreprise prête pour l\'IA',
 ];
 
+const escapeHtml = (value) =>
+  String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
 export function downloadUrl(token) {
   return `${config.siteUrl}/api/telecharger?t=${encodeURIComponent(token)}`;
 }
 
-export function buildEmail(token) {
+/**
+ * @param {string} token jeton de téléchargement de l'acheteur
+ * @param {{note?: string}} [options] note affichée en tête (copies d'historique adressées à l'éditeur)
+ */
+export function buildEmail(token, { note = '' } = {}) {
   const link = downloadUrl(token);
 
   const text = [
+    ...(note ? [note, ''] : []),
     'Bonjour,',
     '',
     'Merci d\'avoir acheté « Absorber l\'IA ». Votre confiance me touche, et j\'espère que ce livre vous sera utile dès les premières pages.',
@@ -53,7 +61,7 @@ export function buildEmail(token) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#F9F8FC;border:1px solid #D6D5E0;">
 <tr><td style="background:#131530;padding:20px 28px;font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:bold;letter-spacing:.02em;color:#EFEEF4;">AiTo <span style="font-size:11px;font-weight:normal;letter-spacing:.14em;text-transform:uppercase;color:#9D98DE;">&nbsp;·&nbsp; Absorber l'IA</span></td></tr>
 <tr><td style="padding:30px 28px 10px;">
-<p style="${p}">Bonjour,</p>
+${note ? `<p style="margin:0 0 22px;padding:10px 12px;background:#EFEEF4;border-left:3px solid #4A40AE;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;color:#4B4D6B;">${escapeHtml(note)}</p>\n` : ''}<p style="${p}">Bonjour,</p>
 <p style="${p}">Merci d'avoir acheté «&nbsp;Absorber l'IA&nbsp;». Votre confiance me touche, et j'espère que ce livre vous sera utile dès les premières pages.</p>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin:6px 0 10px;"><tr><td style="background:#E6A63A;border-radius:3px;">
 <a href="${link}" style="display:inline-block;padding:15px 26px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#131530;text-decoration:none;">Télécharger le livre (PDF)</a>
@@ -81,28 +89,15 @@ Vous recevez cet e-mail à la suite de votre achat du livre «&nbsp;Absorber l'I
   return { subject: EMAIL_SUBJECT, html, text };
 }
 
-/**
- * Envoie l'e-mail de livraison via Resend.
- * La clé d'idempotence évite un double envoi si Stripe rejoue le même paiement.
- * @returns {Promise<{ok: true, id: string|null} | {ok: false, status: number, detail: string}>}
- */
-export async function sendDeliveryEmail({ to, token, sessionId }) {
-  const { subject, html, text } = buildEmail(token);
+async function sendWithResend(payload, idempotencyKey) {
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${config.resendApiKey}`,
       'Content-Type': 'application/json',
-      'Idempotency-Key': `ebook/${sessionId}`,
+      'Idempotency-Key': idempotencyKey,
     },
-    body: JSON.stringify({
-      from: config.emailFrom,
-      to: [to],
-      reply_to: config.emailReplyTo,
-      subject,
-      html,
-      text,
-    }),
+    body: JSON.stringify({ from: config.emailFrom, reply_to: config.emailReplyTo, ...payload }),
   });
   const body = await response.text();
   if (!response.ok) return { ok: false, status: response.status, detail: body.slice(0, 500) };
@@ -113,4 +108,30 @@ export async function sendDeliveryEmail({ to, token, sessionId }) {
     // Réponse sans JSON : l'envoi est accepté, l'identifiant reste vide.
   }
   return { ok: true, id };
+}
+
+/**
+ * Envoie l'e-mail de livraison à l'acheteur via Resend, avec l'éditeur en copie cachée si EMAIL_BCC est renseignée.
+ * La clé d'idempotence évite un double envoi si Stripe rejoue le même paiement.
+ * @returns {Promise<{ok: true, id: string|null, copied: boolean} | {ok: false, status: number, detail: string}>}
+ */
+export async function sendDeliveryEmail({ to, token, sessionId }) {
+  const { subject, html, text } = buildEmail(token);
+  const bcc = config.emailBcc;
+  const result = await sendWithResend({ to: [to], ...(bcc ? { bcc: [bcc] } : {}), subject, html, text }, `ebook/${sessionId}`);
+  return result.ok ? { ...result, copied: Boolean(bcc) } : result;
+}
+
+/**
+ * Adresse à l'éditeur seul la copie d'un e-mail de livraison déjà envoyé (rien n'est renvoyé à l'acheteur).
+ * @returns {Promise<{ok: true, id: string|null} | {ok: false, status: number, detail: string}>}
+ */
+export async function sendOwnerCopy({ customerEmail, sentAt, token, sessionId }) {
+  const when = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Paris' }).format(new Date(sentAt));
+  const note = `Copie pour votre historique : e-mail envoyé à ${customerEmail} le ${when}. Le bouton ci-dessous est le lien personnel de ce client.`;
+  const { subject, html, text } = buildEmail(token, { note });
+  return sendWithResend(
+    { to: [config.emailBcc], subject: `Copie (${customerEmail}) : ${subject}`, html, text },
+    `ebook-copy/${sessionId}`,
+  );
 }
