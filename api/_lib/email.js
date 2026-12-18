@@ -96,7 +96,7 @@ Vous recevez cet e-mail à la suite de votre achat du livre «&nbsp;Absorber l'I
   return { subject: EMAIL_SUBJECT, html, text };
 }
 
-export async function sendWithResend(payload, idempotencyKey) {
+async function sendWithResend(payload, idempotencyKey) {
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
