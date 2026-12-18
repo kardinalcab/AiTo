@@ -36,6 +36,9 @@ export function buildEmail(token, { note = '' } = {}) {
     'Vous y trouverez :',
     ...CONTENTS.map((line) => `- ${line}`),
     '',
+    'Pour vous guider pendant la lecture, j\'ai préparé un parcours en ligne : une introduction à chaque chapitre, un exemple de Gap Map et un premier geste à faire dans votre entreprise, que vous la dirigiez ou que vous en soyez le DRH.',
+    `Ouvrir le parcours de lecture : ${config.welcomeUrl}`,
+    '',
     `Je reste à vos côtés pendant la lecture. Vous pouvez m'écrire directement sur WhatsApp au ${config.whatsappNumber} (${config.whatsappUrl}). Une question, un doute, un cas concret dans votre entreprise : je vous réponds personnellement.`,
     '',
     'Bonne lecture,',
@@ -71,6 +74,10 @@ ${note ? `<p style="margin:0 0 22px;padding:10px 12px;background:#EFEEF4;border-
 <ul style="margin:0 0 20px;padding:0 0 0 22px;font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.55;color:#131530;">
 ${CONTENTS.map((line) => `<li style="margin:0 0 8px;">${line.replace(' : ', '&nbsp;: ')}</li>`).join('\n')}
 </ul>
+<p style="${p}margin-bottom:12px;">Pour vous guider pendant la lecture, j'ai préparé un parcours en ligne&nbsp;: une introduction à chaque chapitre, un exemple de Gap Map et un premier geste à faire dans votre entreprise, que vous la dirigiez ou que vous en soyez le DRH.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 24px;"><tr><td style="border:2px solid #131530;border-radius:3px;">
+<a href="${config.welcomeUrl}" style="display:inline-block;padding:12px 22px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#131530;text-decoration:none;">Ouvrir le parcours de lecture</a>
+</td></tr></table>
 <p style="${p}">Je reste à vos côtés pendant la lecture. Vous pouvez m'écrire directement sur WhatsApp au <a href="${config.whatsappUrl}" style="color:#4A40AE;font-weight:bold;white-space:nowrap;">${config.whatsappNumber}</a>. Une question, un doute, un cas concret dans votre entreprise&nbsp;: je vous réponds personnellement.</p>
 <p style="${p}">Bonne lecture,</p>
 <p style="${p}margin-bottom:4px;"><strong>Franck Bennardi</strong></p>

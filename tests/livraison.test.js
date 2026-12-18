@@ -153,6 +153,8 @@ test('paiement : enregistre l\'acheteur et envoie l\'e-mail avec son lien person
   assert.ok(email.text.includes(link));
   assert.ok(email.html.includes('https://wa.me/33631480011'));
   assert.ok(email.text.includes('06 31 48 00 11'));
+  assert.ok(email.html.includes('<a href="https://bienvenue.aito.ceo"'));
+  assert.ok(email.text.includes('Ouvrir le parcours de lecture : https://bienvenue.aito.ceo'));
 });
 
 test('paiement rejoué par Stripe : un seul enregistrement, un seul e-mail', async () => {

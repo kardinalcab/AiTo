@@ -19,6 +19,7 @@ Cette branche est indépendante de `main`, qui sert www.aito.ceo.
 2. Stripe appelle `/api/stripe-webhook` (événement `checkout.session.completed`).
 3. L'achat est enregistré dans la table Supabase `book_purchases`, avec un jeton de téléchargement.
 4. L'acheteur reçoit l'e-mail de remerciement, avec son lien personnel `/api/telecharger?t=<jeton>`.
+   L'e-mail renvoie aussi vers le parcours de lecture, https://bienvenue.aito.ceo (branche `bienvenue`).
 5. Le lien ouvre une page avec un bouton. Chaque clic génère un lien signé de 60 secondes vers le PDF,
    stocké dans le bucket privé `ebooks`. Un exemplaire peut être téléchargé 10 fois.
 

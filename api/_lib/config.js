@@ -44,6 +44,8 @@ export const config = {
   whatsappNumber: '06 31 48 00 11',
   whatsappUrl: 'https://wa.me/33631480011',
   contactEmail: 'hello@aito.ceo',
+  /** Parcours de lecture en ligne proposé aux acheteurs (branche `bienvenue` du dépôt). */
+  welcomeUrl: 'https://bienvenue.aito.ceo',
 };
 
 /** Client Supabase côté serveur (clé secrète : contourne la RLS, ne jamais l'exposer au navigateur). */
