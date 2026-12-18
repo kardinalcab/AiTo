@@ -9,6 +9,7 @@ Cette branche est indépendante de `main`, qui sert www.aito.ceo.
 - `public/` : la landing page (seul dossier servi tel quel par Vercel)
 - `api/stripe-webhook.js` : reçoit les paiements Stripe, enregistre l'acheteur, envoie l'e-mail
 - `api/telecharger.js` : lien de téléchargement personnel de l'acheteur
+- `api/relance.js` : rattrapage des e-mails qui ne sont pas partis
 - `api/_lib/` : configuration, vérification de la signature Stripe, e-mail
 - `tests/` : tests sans réseau (`npm test`)
 
@@ -55,3 +56,5 @@ Un redéploiement est nécessaire après toute modification des variables.
 - Acheteurs : table `book_purchases` dans Supabase (e-mail, date, envoi de l'e-mail, nombre de téléchargements)
 - Renvoyer un exemplaire : le lien de l'acheteur est `/api/telecharger?t=` suivi de son `download_token`
 - Si un e-mail n'est pas parti, Stripe rejoue l'événement automatiquement ; il peut aussi être renvoyé depuis le tableau de bord Stripe
+- Rattrapage : ouvrir `/api/relance` envoie l'e-mail à tous les achats enregistrés qui ne l'ont pas encore reçu (`email_sent_at` vide), une seule fois chacun ; la réponse donne le nombre d'envois réussis et échoués
+- Les journaux d'erreur sont dans Vercel (conservés une heure avec l'offre Hobby)

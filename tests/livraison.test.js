@@ -13,6 +13,7 @@ process.env.SITE_URL = 'https://livre.test';
 
 const { default: webhook } = await import('../api/stripe-webhook.js');
 const { default: telecharger } = await import('../api/telecharger.js');
+const { default: relance } = await import('../api/relance.js');
 const { verifyStripeSignature } = await import('../api/_lib/stripe.js');
 
 let rows;
@@ -43,15 +44,21 @@ globalThis.fetch = async (input, init = {}) => {
   assert.equal(request.headers.get('apikey'), 'sb_secret_test');
 
   if (url.pathname === '/rest/v1/book_purchases') {
-    const filter = [...url.searchParams].find(([, value]) => value.startsWith('eq.'));
-    const match = (row) => !filter || String(row[filter[0]]) === filter[1].slice(3);
+    const filters = [...url.searchParams].filter(([key]) => !['select', 'order', 'limit', 'on_conflict'].includes(key));
+    const match = (row) =>
+      filters.every(([column, condition]) => {
+        if (condition.startsWith('eq.')) return String(row[column]) === condition.slice(3);
+        if (condition === 'is.null') return row[column] === null || row[column] === undefined;
+        if (condition.startsWith('lt.')) return String(row[column]) < condition.slice(3);
+        throw new Error(`Filtre non simulé : ${column}=${condition}`);
+      });
 
     if (request.method === 'POST') {
       const row = JSON.parse(body);
       assert.equal(url.searchParams.get('on_conflict'), 'stripe_session_id');
       assert.match(request.headers.get('prefer'), /resolution=ignore-duplicates/);
       if (!rows.some((r) => r.stripe_session_id === row.stripe_session_id)) {
-        rows.push({ id: randomUUID(), download_token: randomUUID(), download_count: 0, email_sent_at: null, ...row });
+        rows.push({ id: randomUUID(), created_at: new Date().toISOString(), download_token: randomUUID(), download_count: 0, email_sent_at: null, ...row });
       }
       return new Response(null, { status: 201 });
     }
@@ -237,4 +244,48 @@ test('téléchargement : jeton invalide, inconnu, ou limite atteinte', async () 
 
   const put = await telecharger.fetch(new Request(url, { method: 'PUT' }));
   assert.equal(put.status, 405);
+});
+
+test('relance : envoie les e-mails en attente, une seule fois, sans toucher aux achats récents', async () => {
+  resendStatus = 401;
+  await webhook.fetch(stripeRequest(paidEvent()));
+  await webhook.fetch(stripeRequest(paidEvent({ id: 'cs_live_def', customer_details: { email: 'b@exemple.fr' } })));
+  await webhook.fetch(stripeRequest(paidEvent({ id: 'cs_live_new', customer_details: { email: 'c@exemple.fr' } })));
+  assert.equal(rows.length, 3);
+  assert.ok(rows.every((row) => row.email_sent_at === null));
+  const old = new Date(Date.now() - 3_600_000).toISOString();
+  rows[0].created_at = old;
+  rows[1].created_at = old;
+  emails = [];
+
+  // Clé toujours invalide : rien n'est marqué comme envoyé, la réponse signale l'échec.
+  const stillFailing = await relance.fetch(new Request('https://livre.test/api/relance'));
+  assert.equal(stillFailing.status, 502);
+  assert.deepEqual(await stillFailing.json(), { pending: 2, sent: 0, failed: 2 });
+  assert.ok(rows.every((row) => row.email_sent_at === null));
+
+  // Clé corrigée : les deux achats anciens sont servis, l'achat tout récent est laissé au webhook.
+  resendStatus = 200;
+  emails = [];
+  const fixed = await relance.fetch(new Request('https://livre.test/api/relance'));
+  assert.equal(fixed.status, 200);
+  assert.deepEqual(await fixed.json(), { pending: 2, sent: 2, failed: 0 });
+  assert.deepEqual(emails.map((email) => email.to[0]), ['dirigeante@exemple.fr', 'b@exemple.fr']);
+  assert.deepEqual(emails.map((email) => email.idempotencyKey), ['ebook/cs_live_abc', 'ebook/cs_live_def']);
+  assert.ok(emails[0].html.includes(rows[0].download_token));
+  assert.ok(rows[0].email_sent_at && rows[1].email_sent_at);
+  assert.equal(rows[2].email_sent_at, null);
+
+  // Second appel : plus rien à envoyer.
+  emails = [];
+  const again = await relance.fetch(new Request('https://livre.test/api/relance'));
+  assert.deepEqual(await again.json(), { pending: 0, sent: 0, failed: 0 });
+  assert.equal(emails.length, 0);
+
+  // Stripe rejoue ensuite un paiement déjà servi par la relance : pas de second e-mail.
+  const replay = await webhook.fetch(stripeRequest(paidEvent()));
+  assert.deepEqual(await replay.json(), { received: true, delivered: 'already' });
+  assert.equal(emails.length, 0);
+
+  assert.equal((await relance.fetch(new Request('https://livre.test/api/relance', { method: 'DELETE' }))).status, 405);
 });
