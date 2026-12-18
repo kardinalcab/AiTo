@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bienvenue · Absorber l’IA</title>
+<meta name="description" content="Le parcours de lecture du livre Absorber l’IA, de Franck Bennardi : une introduction par partie et par chapitre, la Gap Map, l’indice d’absorption et un passage à l’action pour dirigeant.e et DRH.">
+<meta property="og:title" content="Bienvenue · Absorber l’IA">
+<meta property="og:description" content="Le parcours de lecture du livre Absorber l’IA, de Franck Bennardi : une introduction par partie et par chapitre, la Gap Map, l’indice d’absorption et un passage à l’action pour dirigeant.e et DRH.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bienvenue.aito.ceo/">
+<meta property="og:image" content="https://bienvenue.aito.ceo/livre-3d.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#EFEEF4;color:#131530;font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:#4A40AE}a:hover{color:#131530}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}h1,h2,h3{text-wrap:balance}
+:focus-visible{outline:3px solid #E6A63A;outline-offset:3px}
+.w{max-width:1240px;margin:0 auto;padding-left:clamp(20px,5vw,48px);padding-right:clamp(20px,5vw,48px);box-sizing:border-box}
+.m{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:12px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;line-height:1.5}
+.d{font-family:Archivo,"Arial Narrow",Arial,sans-serif;font-stretch:62%;font-weight:900;text-transform:uppercase;line-height:.95}
+.band{position:relative;height:40px;background:linear-gradient(90deg,#1A1C44 0%,#3A358C 30%,#5448BC 52%,#9D98DE 76%,#E4E2F0 100%)}
+.sun{position:absolute;top:5px;width:30px;height:30px;border-radius:50%;background:#E6A63A}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 56px}
+.ch{display:flex;flex-direction:column;gap:12px;padding:24px 0 34px;border-top:2px solid #131530;min-width:0}
+.ch h3,.how h3,.wd h3{font-family:Archivo,Arial,sans-serif;font-weight:700;font-size:22px;line-height:1.2}
+.hd{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;color:#4A40AE;min-height:26px}
+.chip{background:#131530;color:#EFEEF4;padding:3px 8px;border-radius:2px;font-size:11px}
+.k{color:#4B4D6B;font-size:17px}.k b,.a b{display:block;margin-bottom:4px}.k b{color:#131530}
+.a{margin-top:auto;background:#F9F8FC;border-radius:4px;padding:16px 18px}.a b{color:#4A40AE}
+.obj li{position:relative;padding-left:1.3em;margin-top:8px}.obj li::before{content:"–";position:absolute;left:0;color:#4A40AE}
+.tg{min-height:44px;padding:0 18px;border:0;font-family:Archivo,Arial,sans-serif;font-weight:700;font-size:15px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:3px;border:2px solid #131530;font-family:Archivo,Arial,sans-serif;font-weight:700;font-size:16px;text-decoration:none;color:#131530}
+.btn.s{background:#E6A63A;border-color:#E6A63A}.btn:hover{background:#131530;border-color:#131530;color:#EFEEF4}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:32px 40px}.how li,.wd{display:flex;flex-direction:column;gap:8px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:#131530;border-bottom:2px solid #9D98DE}.nav a:hover{border-color:#131530}
+.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid rgba(157,152,222,.35);border-radius:4px}
+.qd{padding:16px 14px;min-width:0;border-bottom:1px solid rgba(157,152,222,.35)}.qd:nth-child(odd){border-right:1px solid rgba(157,152,222,.35)}.qd:nth-child(n+3){border-bottom:0}
+.qh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.rs{font-size:14px;line-height:1.3;color:#9D98DE;margin:2px 0 10px}.qh b{font-family:Archivo,Arial,sans-serif;font-size:20px}
+.qd li{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:15px;line-height:1.3}.nm{flex:1;min-width:0}
+.sc{flex:none;width:38px;height:26px;border-radius:3px;display:inline-flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;font-weight:500;color:#131530}
+.ok .sc,.sc.ok{background:#45B886}.wip .sc,.sc.wip{background:#E6A63A}.ko .sc,.sc.ko{background:#E2625C}
+.vl{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;color:#C9C7E6;white-space:nowrap}
+
+.ga{position:relative;height:14px;border-radius:7px;background:rgba(157,152,222,.24);margin-top:22px}.gf{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:linear-gradient(90deg,#3A358C,#9D98DE)}
+.gs{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#E6A63A}.gt{display:flex;justify-content:space-between;color:#9D98DE;margin-top:12px}
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:28px 28px;margin-top:20px}.pg>div:first-child{grid-column:span 2}
+.nt li{display:flex;gap:12px;align-items:flex-start;margin-top:12px}.nt .sc{margin-top:2px}.obj.dk li::before{color:#9D98DE}.mo.lt{border-color:#EFEEF4;color:#EFEEF4}
+.mr{display:flex;flex-direction:column;gap:12px;flex:1}
+.mo{align-self:flex-start;min-height:44px;padding:0 16px;background:transparent;border:1.5px solid #131530;border-radius:3px;font-family:Archivo,Arial,sans-serif;font-weight:700;font-size:15px;color:#131530;cursor:pointer}
+@media (min-width:721px){.mo{display:none}}
+@media (max-width:720px){.cv{max-width:230px !important}.hs{display:none}.ch{padding:20px 0 24px}.map:not(.open) ul{display:flex;gap:4px}.map:not(.open) li{flex:1;padding:0}.map:not(.open) .sc{width:100%;height:32px}.map:not(.open) .nm,.map:not(.open) .vl{display:none}.map.open{grid-template-columns:minmax(0,1fr)}.map.open .qd{border-right:0;border-bottom:1px solid rgba(157,152,222,.35)}.map.open .qd:last-child{border-bottom:0}.ch:not(.open) .mr{display:none}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.pv{display:contents}
+body[data-persona="dir"] .pv[data-p="drh"],body[data-persona="drh"] .pv[data-p="dir"]{display:none}
+.tg{background:transparent;color:#131530}
+body[data-persona="dir"] .tg[data-set="dir"],body[data-persona="drh"] .tg[data-set="drh"]{background:#131530;color:#EFEEF4}
+section[id]{scroll-margin-top:64px}
+</style>
+</head>
+<body data-persona="dir">
+<div>
+
+<header style="position: sticky; top: 0; z-index: 5; background: #EFEEF4; border-bottom: 1px solid rgba(19,21,48,.16)">
+<div class="w" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px">
+<div style="display: flex; align-items: baseline; gap: 14px; min-width: 0">
+<a href="#haut" aria-label="AiTo, haut de page" style="font-family: Archivo, Arial, sans-serif; font-stretch: 125%; font-weight: 700; font-size: 22px; text-decoration: none; color: #131530">AiTo</a>
+<span class="m hs" style="color: #4B4D6B; white-space: nowrap">Welcoming Journey</span>
+</div>
+<div role="group" aria-label="Votre fonction" style="display: inline-flex; border: 2px solid #131530; border-radius: 4px; overflow: hidden; flex: none">
+<button type="button" class="tg" data-set="dir" aria-pressed="true">Dirigeant.e</button>
+<button type="button" class="tg" data-set="drh" aria-pressed="false">DRH</button>
+</div>
+</div>
+</header>
+
+<main id="haut">
+
+<section>
+<div class="w" style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px 56px; padding-top: 56px; padding-bottom: 48px">
+<div style="flex: 999 1 420px; min-width: 0">
+<p class="m" style="color: #4A40AE">Welcoming Journey · Absorber l’IA</p>
+<h1 class="d" style="font-size: clamp(2.7rem, 9.5vw, 5.6rem); margin-top: 18px">Du livre à <span style="color: #5448BC">votre entreprise</span></h1>
+<p style="font-size: 1.2rem; max-width: 33em; margin-top: 24px">Merci d’avoir choisi <strong>Absorber l’IA</strong>. Cette page vous accompagne pendant votre lecture. Pour chaque partie et chaque chapitre, vous y trouverez une courte introduction, le point à ne pas manquer et un premier geste à faire dans votre entreprise.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 28px">
+<span class="m" style="color: #4B4D6B">Je lis en tant que</span>
+<div role="group" aria-label="Votre fonction" style="display: inline-flex; border: 2px solid #131530; border-radius: 4px; overflow: hidden; flex: none">
+<button type="button" class="tg" data-set="dir" aria-pressed="true">Dirigeant.e</button>
+<button type="button" class="tg" data-set="drh" aria-pressed="false">DRH</button>
+</div>
+</div>
+<div class="pv" data-p="dir"><p style="margin-top: 14px; color: #4B4D6B; max-width: 33em">Vos chapitres clés : le 7, le 15 et le 16. Les décisions qu’ils décrivent ne se délèguent pas.</p></div>
+<div class="pv" data-p="drh"><p style="margin-top: 14px; color: #4B4D6B; max-width: 33em">Vos chapitres clés : le 6, le 7 et le 12. Ils décrivent votre nouveau rôle, votre place dans la méthode et la dimension People de la Gap Map.</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px">
+<a class="btn s" href="#avant">Commencer le parcours</a>
+<a class="btn" href="https://wa.me/33631480011">Écrire à l’auteur</a>
+</div>
+</div>
+<div class="cv" style="flex: 1 1 260px; max-width: 400px; margin: 0 auto">
+<img src="livre-3d.jpg" alt="Couverture du livre Absorber l’IA, de Franck Bennardi" width="900" height="1236" style="display: block; width: 100%; height: auto">
+</div>
+</div>
+<nav class="w nav m" aria-label="Étapes du parcours" style="display: flex; flex-wrap: wrap; gap: 4px 28px; padding-bottom: 40px">
+<a href="#objectif">L’objectif du livre</a>
+<a href="#avant">Avant de lire</a>
+<a href="#p1">I · Comprendre l’écart</a>
+<a href="#p2">II · La méthode AiTo</a>
+<a href="#p3">III · La Gap Map</a>
+<a href="#p4">IV · Passer à l’action</a>
+<a href="#apres">Après la lecture</a>
+</nav>
+</section>
+
+<section id="objectif" style="background: #131530; color: #EFEEF4">
+<div class="w" style="padding-top: 64px; padding-bottom: 72px">
+<p class="m" style="color: #9D98DE; margin-bottom: 14px">L’objectif du livre</p>
+<h2 class="d" style="font-size: clamp(2rem, 5.6vw, 3.1rem)">Votre Gap Map, votre indice d’absorption</h2>
+<p style="color: #C9C7E6; max-width: 36em; margin-top: 18px">Le livre vous mène à deux résultats : une Gap Map remplie pour votre entreprise, et un indice d’absorption que vous suivez d’un trimestre à l’autre. Voici ceux d’une entreprise fictive, au bout de quatre trimestres.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 64px; margin-top: 40px">
+<div style="flex: 999 1 480px; min-width: 0">
+<p class="m" style="color: #9D98DE; margin-bottom: 12px">Gap Map au quatrième trimestre · valeurs d’illustration</p>
+<div class="map">
+<div class="qd"><div class="qh"><span class="m">Finance</span><b>40 %</b></div><p class="rs">DAF</p>
+<ul>
+<li class="wip"><span class="sc">0,5</span><span class="nm">ROI des projets IA</span><span class="vl">1,4x</span></li>
+<li class="ok"><span class="sc">1</span><span class="nm">Coût IA / chiffre d’affaires</span><span class="vl">2,1 %</span></li>
+<li class="wip"><span class="sc">0,5</span><span class="nm">Budget IA engagé</span><span class="vl">0,8 M€</span></li>
+<li class="ko"><span class="sc">0</span><span class="nm">Productivité valorisée</span><span class="vl">Non mesurée</span></li>
+<li class="ko"><span class="sc">0</span><span class="nm">Coût des anciens logiciels évité</span><span class="vl">0</span></li>
+</ul></div>
+<div class="qd"><div class="qh"><span class="m">Opérations</span><b>30 %</b></div><p class="rs">DSI</p>
+<ul>
+<li class="wip"><span class="sc">0,5</span><span class="nm">Processus automatisés</span><span class="vl">22 %</span></li>
+<li class="ok"><span class="sc">1</span><span class="nm">Agents IA en production</span><span class="vl">7</span></li>
+<li class="ko"><span class="sc">0</span><span class="nm">Anciens logiciels migrés</span><span class="vl">5 %</span></li>
+<li class="ko"><span class="sc">0</span><span class="nm">Conformité réglementaire</span><span class="vl">À auditer</span></li>
+<li class="ko"><span class="sc">0</span><span class="nm">Données exploitables</span><span class="vl">25 %</span></li>
+</ul></div>
+<div class="qd"><div class="qh"><span class="m">Business</span><b>40 %</b></div><p class="rs">Directeur commercial</p>
+<ul>
+<li class="ko"><span class="sc">0</span><span class="nm">Chiffre d’affaires influencé par l’IA</span><span class="vl">3 %</span></li>
+<li class="wip"><span class="sc">0,5</span><span class="nm">Offres augmentées par l’IA</span><span class="vl">2</span></li>
+<li class="ok"><span class="sc">1</span><span class="nm">Satisfaction client</span><span class="vl">NPS 41</span></li>
+<li class="wip"><span class="sc">0,5</span><span class="nm">Délai de mise sur le marché</span><span class="vl">−15 %</span></li>
+<li class="ko"><span class="sc">0</span><span class="nm">Cas d’usage en production</span><span class="vl">1</span></li>
+</ul></div>
+<div class="qd"><div class="qh"><span class="m">People</span><b>50 %</b></div><p class="rs">DRH</p>
+<ul>
+<li class="wip"><span class="sc">0,5</span><span class="nm">Équipes formées</span><span class="vl">35 %</span></li>
+<li class="wip"><span class="sc">0,5</span><span class="nm">Adoption active</span><span class="vl">48 %</span></li>
+<li class="ko"><span class="sc">0</span><span class="nm">Cercles humain-IA</span><span class="vl">0</span></li>
+<li class="wip"><span class="sc">0,5</span><span class="nm">Compétences IA clés</span><span class="vl">Partielles</span></li>
+<li class="ok"><span class="sc">1</span><span class="nm">Sponsor et gouvernance</span><span class="vl">En place</span></li>
+</ul></div>
+</div>
+<button type="button" class="mo lt" data-map aria-expanded="false" style="margin-top: 14px">Voir les vingt indicateurs</button>
+<p style="color: #C9C7E6; font-size: 16px; margin-top: 14px">Chaque dimension a son responsable au comité de direction. Chaque indicateur porte une valeur, une cible et un statut.</p>
+</div>
+<div style="flex: 1 1 340px; min-width: 0">
+<p class="m" style="color: #9D98DE">Indice d’absorption de l’entreprise</p>
+<p style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; margin-top: 8px"><span class="d" style="font-size: clamp(4.2rem, 15vw, 5.8rem); line-height: .9; color: #9D98DE">40&nbsp;%</span><span class="d" style="font-size: clamp(2.1rem, 7.5vw, 2.8rem); line-height: 1; color: #EFEEF4">8/20</span></p>
+<div class="ga" role="img" aria-label="Jauge de l’indice : 8 sur 20"><span class="gf" style="width: 40%"></span><span class="gs" style="left: 40%"></span></div>
+<div class="gt m" aria-hidden="true"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div>
+<p style="color: #C9C7E6; margin-top: 14px">4 verts, 8 orange, 8 rouges : 8 points sur 20. Un seul indice et une seule note pour toute l’entreprise, quel que soit votre rôle.</p>
+<div class="pv" data-p="dir"><p style="margin-top: 12px"><strong>Votre rôle de dirigeant.e.</strong> Répondre de cet indice devant votre conseil, et arbitrer entre les quatre dimensions.</p></div>
+<div class="pv" data-p="drh"><p style="margin-top: 12px"><strong>Votre rôle de DRH.</strong> Répondre de la dimension People, et conduire le passage de l’organigramme au work chart pour toute l’entreprise.</p></div>
+<p class="m" style="color: #9D98DE; margin-top: 28px">La notation</p>
+<ul class="nt">
+<li><span class="sc ok">1</span><span><strong>Vert.</strong> La cible est atteinte.</span></li>
+<li><span class="sc wip">0,5</span><span><strong>Orange.</strong> La cible n’est pas atteinte, des chantiers sont ouverts.</span></li>
+<li><span class="sc ko">0</span><span><strong>Rouge.</strong> La cible n’est pas atteinte, rien n’est lancé.</span></li>
+</ul>
+<p style="color: #C9C7E6; margin-top: 16px">L’indice additionne ces notes sur les vingt indicateurs. Il se lit en note sur 20 ou en pourcentage : ici, 8 points sur 20, soit 40 %. Le pourcentage affiché dans chaque dimension montre où l’entreprise avance et où elle bloque.</p>
+</div>
+</div>
+<div style="margin-top: 40px; padding-top: 28px; border-top: 1px solid rgba(157,152,222,.35)">
+<p class="m" style="color: #9D98DE">La progression, d’un trimestre à l’autre</p>
+<p style="color: #C9C7E6; max-width: 36em; margin-top: 8px">En quatre trimestres, l’indice de cette entreprise passe de 3/20 à 8/20. Chaque dimension avance à son rythme : la carte montre laquelle tire les autres, et laquelle les retient.</p>
+<div class="pg">
+<div>
+<p class="m" style="color: #EFEEF4">Entreprise</p>
+<p style="color: #C9C7E6; font-size: 16px">3/20 → 8/20</p>
+<svg viewBox="0 0 320 150" role="img" aria-label="Indice de l’entreprise : T1 3/20 · T2 4/20 · T3 6/20 · T4 8/20" style="display: block; width: 100%; height: auto; margin-top: 6px">
+<line x1="30" y1="120" x2="312" y2="120" stroke="#9D98DE" stroke-opacity=".25" stroke-width="1"></line><text x="22" y="124" text-anchor="end" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="10" fill="#9D98DE">0</text><line x1="30" y1="70" x2="312" y2="70" stroke="#9D98DE" stroke-opacity=".25" stroke-width="1"></line><text x="22" y="74" text-anchor="end" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="10" fill="#9D98DE">10</text><line x1="30" y1="20" x2="312" y2="20" stroke="#9D98DE" stroke-opacity=".25" stroke-width="1"></line><text x="22" y="24" text-anchor="end" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="10" fill="#9D98DE">20</text>
+<polyline points="52,105 134,100 216,90 298,80" fill="none" stroke="#9D98DE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+<circle cx="52" cy="105" r="4.5" fill="#9D98DE" stroke="#131530" stroke-width="2"></circle><circle cx="134" cy="100" r="4.5" fill="#9D98DE" stroke="#131530" stroke-width="2"></circle><circle cx="216" cy="90" r="4.5" fill="#9D98DE" stroke="#131530" stroke-width="2"></circle>
+<circle cx="298" cy="80" r="7" fill="#E6A63A" stroke="#131530" stroke-width="2"></circle>
+<text x="312" y="66" text-anchor="end" font-family="Archivo, Arial, sans-serif" font-weight="700" font-size="15" fill="#EFEEF4">8/20</text>
+<text x="52" y="141" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="10" fill="#9D98DE">T1</text><text x="134" y="141" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="10" fill="#9D98DE">T2</text><text x="216" y="141" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="10" fill="#9D98DE">T3</text><text x="298" y="141" text-anchor="middle" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="10" fill="#9D98DE">T4</text>
+<circle cx="52" cy="105" r="14" fill="transparent"><title>T1 : 3/20</title></circle><circle cx="134" cy="100" r="14" fill="transparent"><title>T2 : 4/20</title></circle><circle cx="216" cy="90" r="14" fill="transparent"><title>T3 : 6/20</title></circle><circle cx="298" cy="80" r="14" fill="transparent"><title>T4 : 8/20</title></circle>
+</svg>
+<p class="m" style="color: #C9C7E6; margin-top: 6px">T1 3/20 · T2 4/20 · T3 6/20 · T4 8/20</p>
+</div>
+<div>
+<p class="m" style="color: #EFEEF4">Finance</p>
+<p style="color: #C9C7E6; font-size: 16px">10 % → 40 %</p>
+<svg viewBox="0 12 160 68" role="img" aria-label="Finance : de 10 % au premier trimestre à 40 % au quatrième" style="display: block; width: 100%; height: auto; margin-top: 6px">
+<line x1="4" y1="72" x2="156" y2="72" stroke="#9D98DE" stroke-opacity=".3" stroke-width="1"></line>
+<polyline points="12,62 57,52 103,42 148,32" fill="none" stroke="#9D98DE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+<circle cx="12" cy="62" r="4" fill="#9D98DE" stroke="#131530" stroke-width="2"></circle>
+<circle cx="148" cy="32" r="5.5" fill="#E6A63A" stroke="#131530" stroke-width="2"></circle>
+<circle cx="12" cy="62" r="12" fill="transparent"><title>T1 : 10 %</title></circle><circle cx="57" cy="52" r="12" fill="transparent"><title>T2 : 20 %</title></circle><circle cx="103" cy="42" r="12" fill="transparent"><title>T3 : 30 %</title></circle><circle cx="148" cy="32" r="12" fill="transparent"><title>T4 : 40 %</title></circle>
+</svg>
+</div>
+<div>
+<p class="m" style="color: #EFEEF4">Opérations</p>
+<p style="color: #C9C7E6; font-size: 16px">10 % → 30 %</p>
+<svg viewBox="0 12 160 68" role="img" aria-label="Opérations : de 10 % au premier trimestre à 30 % au quatrième" style="display: block; width: 100%; height: auto; margin-top: 6px">
+<line x1="4" y1="72" x2="156" y2="72" stroke="#9D98DE" stroke-opacity=".3" stroke-width="1"></line>
+<polyline points="12,62 57,62 103,52 148,42" fill="none" stroke="#9D98DE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+<circle cx="12" cy="62" r="4" fill="#9D98DE" stroke="#131530" stroke-width="2"></circle>
+<circle cx="148" cy="42" r="5.5" fill="#E6A63A" stroke="#131530" stroke-width="2"></circle>
+<circle cx="12" cy="62" r="12" fill="transparent"><title>T1 : 10 %</title></circle><circle cx="57" cy="62" r="12" fill="transparent"><title>T2 : 10 %</title></circle><circle cx="103" cy="52" r="12" fill="transparent"><title>T3 : 20 %</title></circle><circle cx="148" cy="42" r="12" fill="transparent"><title>T4 : 30 %</title></circle>
+</svg>
+</div>
+<div>
+<p class="m" style="color: #EFEEF4">Business</p>
+<p style="color: #C9C7E6; font-size: 16px">20 % → 40 %</p>
+<svg viewBox="0 12 160 68" role="img" aria-label="Business : de 20 % au premier trimestre à 40 % au quatrième" style="display: block; width: 100%; height: auto; margin-top: 6px">
+<line x1="4" y1="72" x2="156" y2="72" stroke="#9D98DE" stroke-opacity=".3" stroke-width="1"></line>
+<polyline points="12,52 57,52 103,42 148,32" fill="none" stroke="#9D98DE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+<circle cx="12" cy="52" r="4" fill="#9D98DE" stroke="#131530" stroke-width="2"></circle>
+<circle cx="148" cy="32" r="5.5" fill="#E6A63A" stroke="#131530" stroke-width="2"></circle>
+<circle cx="12" cy="52" r="12" fill="transparent"><title>T1 : 20 %</title></circle><circle cx="57" cy="52" r="12" fill="transparent"><title>T2 : 20 %</title></circle><circle cx="103" cy="42" r="12" fill="transparent"><title>T3 : 30 %</title></circle><circle cx="148" cy="32" r="12" fill="transparent"><title>T4 : 40 %</title></circle>
+</svg>
+</div>
+<div>
+<p class="m" style="color: #EFEEF4">People</p>
+<p style="color: #C9C7E6; font-size: 16px">20 % → 50 %</p>
+<svg viewBox="0 12 160 68" role="img" aria-label="People : de 20 % au premier trimestre à 50 % au quatrième" style="display: block; width: 100%; height: auto; margin-top: 6px">
+<line x1="4" y1="72" x2="156" y2="72" stroke="#9D98DE" stroke-opacity=".3" stroke-width="1"></line>
+<polyline points="12,52 57,42 103,32 148,22" fill="none" stroke="#9D98DE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+<circle cx="12" cy="52" r="4" fill="#9D98DE" stroke="#131530" stroke-width="2"></circle>
+<circle cx="148" cy="22" r="5.5" fill="#E6A63A" stroke="#131530" stroke-width="2"></circle>
+<circle cx="12" cy="52" r="12" fill="transparent"><title>T1 : 20 %</title></circle><circle cx="57" cy="42" r="12" fill="transparent"><title>T2 : 30 %</title></circle><circle cx="103" cy="32" r="12" fill="transparent"><title>T3 : 40 %</title></circle><circle cx="148" cy="22" r="12" fill="transparent"><title>T4 : 50 %</title></circle>
+</svg>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 64px; margin-top: 40px; padding-top: 28px; border-top: 1px solid rgba(157,152,222,.35)">
+<div style="flex: 1 1 320px; min-width: 0">
+<p class="m" style="color: #9D98DE">Qui répond de quoi</p>
+<ul class="obj dk" style="color: #C9C7E6">
+<li>Le dirigeant répond de l’indice de l’entreprise devant son conseil.</li>
+<li>Chaque dimension a son responsable : le DAF pour la Finance, le directeur commercial pour le Business, le DSI pour les Opérations, le DRH pour People.</li>
+<li>Le DRH a un rôle à part : il conduit le passage de l’organigramme au work chart, pour que les quatre dimensions passent au vert ensemble, le plus vite possible, sans s’opposer.</li>
+</ul>
+</div>
+<div style="flex: 1 1 320px; min-width: 0">
+<p class="m" style="color: #9D98DE">Pour bien lire l’indice</p>
+<ul class="obj dk" style="color: #C9C7E6">
+<li>Il suit une tendance : passé de 3/20 à 8/20 en quatre trimestres, il dit que l’entreprise absorbe.</li>
+<li>Il ne compare pas deux entreprises : chacune fixe ses propres cibles.</li>
+<li>Il ne remplace pas la carte : deux entreprises au même indice peuvent avoir des profils opposés.</li>
+</ul>
+<p class="m" style="color: #9D98DE; margin-top: 24px">Chapitres 8 à 14 · Annexe A</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #F9F8FC">
+<div class="w" style="padding-top: 64px; padding-bottom: 72px">
+<p class="m" style="color: #4A40AE; margin-bottom: 14px">Mode d’emploi</p>
+<h2 class="d" style="font-size: clamp(2rem, 5.6vw, 3.1rem); margin-bottom: 40px">Comment vous servir de cette page</h2>
+<ol class="how" style="margin: 0; padding: 0; list-style: none">
+<li><span class="m" style="color: #4A40AE">01</span><h3>Lire dans l’ordre, ou commencer par le test</h3><p>Le livre se lit du début à la fin. Si le temps vous manque, commencez par le test du chapitre 15 : dix questions, dix minutes, pour savoir où vous en êtes.</p></li>
+<li><span class="m" style="color: #4A40AE">02</span><h3>Faire un geste par chapitre</h3><p>Chaque chapitre se termine ici par un passage à l’action. Faites-le avant d’ouvrir le suivant : la méthode se comprend en la pratiquant.</p></li>
+<li><span class="m" style="color: #4A40AE">03</span><h3>Garder l’annexe A ouverte</h3><p>À partir de la partie III, l’annexe A devient votre feuille de travail. C’est votre Gap Map à remplir, indicateur après indicateur.</p></li>
+<li><span class="m" style="color: #4A40AE">04</span><h3>Poser vos questions à l’auteur</h3><p>Une question en cours de lecture ? Franck Bennardi vous répond directement sur WhatsApp, au 06 31 48 00 11.</p></li>
+</ol>
+</div>
+</section>
+
+<section style="background: #131530; color: #EFEEF4">
+<div class="w" style="padding-top: 64px; padding-bottom: 72px">
+<p class="m" style="color: #9D98DE; margin-bottom: 14px">Repères</p>
+<h2 class="d" style="font-size: clamp(2rem, 5.6vw, 3.1rem); margin-bottom: 14px">Huit mots à connaître</h2>
+<p style="color: #C9C7E6; max-width: 34em; margin-bottom: 40px">Le livre les définit au fil des chapitres. Les voici réunis, pour y revenir pendant la lecture.</p>
+<div class="how" style="color: #C9C7E6">
+<div class="wd"><h3 style="color: #EFEEF4">AI Absorption</h3><p>Faire entrer l’IA dans le travail lui-même, jusqu’à ce que le client voie la différence. À ne pas confondre avec l’adoption, qui dit seulement si l’IA est utilisée.</p><p class="m" style="color: #9D98DE">Introduction, chapitres 1 et 2</p></div>
+<div class="wd"><h3 style="color: #EFEEF4">Cycle</h3><p>L’unité de travail de la méthode AiTo. Un processus, quelques semaines, quatre gestes, puis une décision : étendre, corriger ou arrêter.</p><p class="m" style="color: #9D98DE">Chapitre 5</p></div>
+<div class="wd"><h3 style="color: #EFEEF4">Work chart</h3><p>Le plan du travail, tâche par tâche, entre personnes et agents. Il complète l’organigramme, qui dit seulement qui rend compte à qui.</p><p class="m" style="color: #9D98DE">Chapitre 6</p></div>
+<div class="wd"><h3 style="color: #EFEEF4">Cercle de compétences</h3><p>Une équipe de personnes et d’agents réunie autour d’un résultat dû au client, avec une personne qui en répond.</p><p class="m" style="color: #9D98DE">Chapitre 6</p></div>
+<div class="wd"><h3 style="color: #EFEEF4">Gap Map</h3><p>Le tableau de bord de l’absorption, sur une page : vingt indicateurs, quatre dimensions, trois couleurs.</p><p class="m" style="color: #9D98DE">Chapitres 8 à 12</p></div>
+<div class="wd"><h3 style="color: #EFEEF4">Chantier</h3><p>Ce qu’il faut changer pour faire bouger un indicateur. Chaque chantier a un responsable, une échéance et un apport attendu.</p><p class="m" style="color: #9D98DE">Chapitre 13</p></div>
+<div class="wd"><h3 style="color: #EFEEF4">Indice d’absorption</h3><p>La carte résumée en un chiffre, en pourcentage ou en note sur 20 : 1 pour un vert, 0,5 pour un orange, 0 pour un rouge. Il se suit d’un trimestre à l’autre.</p><p class="m" style="color: #9D98DE">Chapitre 14</p></div>
+<div class="wd"><h3 style="color: #EFEEF4">Transformation</h3><p>Vue des ressources humaines : ce qui change dans le travail des personnes quand des agents reprennent une partie des tâches. Les rôles, les compétences, les parcours, la façon de manager. Elle est faite quand les équipes travaillent autrement, pas quand l’outil est installé.</p><p class="m" style="color: #9D98DE">Chapitres 6, 7 et 12</p></div>
+</div>
+</div>
+</section>
+
+<section id="avant">
+<div class="band" aria-hidden="true"><span class="sun" style="left: 3%"></span></div>
+<div class="w" style="padding-top: 56px; padding-bottom: 48px">
+<p class="m" style="color: #4A40AE; margin-bottom: 14px">Avant de lire</p>
+<h2 class="d" style="font-size: clamp(2.3rem, 6.4vw, 3.7rem)">Les trois textes d’ouverture</h2>
+<p style="margin-top: 18px; margin-bottom: 40px; max-width: 34em">Ils se lisent en un quart d’heure et donnent le ton : le livre ne parle pas de technologie, il parle de votre organisation.</p>
+<div class="g" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr))">
+<article class="ch"><div class="hd"><span class="m">Préface</span></div><h3>Eric Chaniot</h3><p>Elle ouvre le livre sur une conviction : quand une transformation réussit, ce sont d’abord des personnes qui la réussissent. Elle donne aussi un conseil de lecture : commencer par le test du chapitre 15, et y répondre sans indulgence.</p></article>
+<article class="ch"><div class="hd"><span class="m">Édito</span></div><h3>Pourquoi ce livre</h3><p>Franck Bennardi présente le livre comme un manifeste pour l’entreprise à l’ère de l’IA, autour de quatre convictions. La dernière commande les trois autres : cette transformation ne se délègue pas.</p></article>
+<article class="ch"><div class="hd"><span class="m">Introduction</span></div><h3>Le retard n’est pas technologique</h3><p>Les licences sont achetées, les pilotes tournent, et le compte de résultat n’a pas bougé. L’introduction pose le constat, chiffres à l’appui, et annonce le plan des quatre parties.</p></article>
+</div>
+</div>
+</section>
+
+<section id="p1">
+<div class="band" aria-hidden="true"><span class="sun" style="left: 22%"></span></div>
+<div class="w" style="padding-top: 56px; padding-bottom: 64px">
+<div style="display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: flex-start; margin-bottom: 40px">
+<div style="flex: 999 1 420px; min-width: 0">
+<p class="m" style="color: #4A40AE; margin-bottom: 14px">Partie I · Chapitres 1 à 4</p>
+<h2 class="d" style="font-size: clamp(2.3rem, 6.4vw, 3.7rem)">Comprendre l’écart</h2>
+<p style="margin-top: 18px; max-width: 34em">Avant d’agir, il faut voir le problème. Cette partie explique pourquoi l’IA que vous payez n’apparaît pas dans vos résultats, et pourquoi la réponse n’est pas technique.</p>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; padding-top: 4px">
+<p class="m" style="color: #4B4D6B; margin-bottom: 14px">À la fin de cette partie, vous saurez</p>
+<ul class="obj">
+<li>nommer l’écart entre l’IA que votre entreprise possède et celle qui a changé son travail</li>
+<li>distinguer l’adoption de l’absorption</li>
+<li>expliquer pourquoi le modèle « pilote puis déploiement » ne fonctionne plus</li>
+</ul>
+</div>
+</div>
+<div class="g">
+<article class="ch" id="c1">
+<div class="hd"><span class="m">Chapitre 01</span></div>
+<h3>L’absorption gap : là où la valeur se perd</h3>
+<p>Votre entreprise achète de l’IA plus vite qu’elle ne change son travail. Ce chapitre décrit cet écart et montre où il coûte : dans la finance, le business, les opérations et les équipes.</p>
+<button type="button" class="mo" data-more aria-expanded="false">En savoir plus</button>
+<div class="mr">
+<p class="k"><b class="m">À ne pas manquer</b>La règle de BCG : 10 % de l’effort pour les algorithmes, 20 % pour la technologie et les données, 70 % pour les personnes et les processus. La plupart des budgets font l’inverse.</p>
+<div class="a"><b class="m">Votre passage à l’action</b>
+<div class="pv" data-p="dir"><p>Listez ce que l’entreprise paie pour l’IA. En face de chaque ligne, notez ce qui a changé dans le travail. Les lignes sans réponse sont votre écart.</p></div>
+<div class="pv" data-p="drh"><p>Repérez une équipe où l’IA a fait gagner du temps sans que personne n’ait décidé à quoi le réemployer. C’est là que la valeur se dilue.</p></div>
+</div>
+</div>
+</article>
+<article class="ch" id="c2">
+<div class="hd"><span class="m">Chapitre 02</span></div>
+<h3>Adoption ou absorption : deux questions différentes</h3>
+<p>L’adoption dit si l’IA est utilisée. L’absorption dit si l’entreprise a changé pour qu’elle produise un résultat. Le chapitre montre pourquoi un taux d’usage élevé ne prouve rien.</p>
+<button type="button" class="mo" data-more aria-expanded="false">En savoir plus</button>
+<div class="mr">
+<p class="k"><b class="m">À ne pas manquer</b>Quatre questions remplacent le taux d’usage, une par dimension. Elles forment l’ossature de la Gap Map.</p>
+<div class="a"><b class="m">Votre passage à l’action</b>
+<div class="pv" data-p="dir"><p>À votre prochain comité de direction, posez les quatre questions du chapitre à la place du nombre de licences et d’utilisateurs.</p></div>
+<div class="pv" data-p="drh"><p>Dans votre suivi, séparez deux chiffres : les personnes formées ou équipées, et celles dont le poste a réellement changé.</p></div>
+</div>
+</div>
+</article>
+<article class="ch" id="c3">
+<div class="hd"><span class="m">Chapitre 03</span></div>
+<h3>Ce que les ERP nous ont déjà appris</h3>
+<p>Les grands programmes ERP ont échoué par l’organisation, pas par le logiciel. Quatre histoires, de FoxMeyer à Lidl, et trois leçons qui valent pour l’IA.</p>
+<button type="button" class="mo" data-more aria-expanded="false">En savoir plus</button>
+<div class="mr">
+<p class="k"><b class="m">À ne pas manquer</b>L’IA arrive par des dizaines d’initiatives dispersées. Aucune n’alerte un comité de direction. Leur somme pèse pourtant sur les comptes.</p>
+<div class="a"><b class="m">Votre passage à l’action</b>
+<div class="pv" data-p="dir"><p>Faites la liste des initiatives IA en cours, service par service, et additionnez leur coût. Qui suit ce total aujourd’hui ?</p></div>
+<div class="pv" data-p="drh"><p>Pensez au dernier logiciel acheté, installé, puis contourné par les équipes. Notez ce qui avait manqué : les rôles, le calendrier, la formation.</p></div>
+</div>
+</div>
+</article>
+<article class="ch" id="c4">
+<div class="hd"><span class="m">Chapitre 04</span></div>
+<h3>La fin du pilote</h3>
+<p>Tester à l’abri n’a plus de sens quand construire prend quelques jours. Le chapitre remplace le pilote par un premier cycle en production réelle, sur un périmètre réduit.</p>
+<button type="button" class="mo" data-more aria-expanded="false">En savoir plus</button>
+<div class="mr">
+<p class="k"><b class="m">À ne pas manquer</b>Un pilote réussi prouve que l’outil marche. Il ne dit rien de la capacité de l’entreprise à l’absorber.</p>
+<div class="a"><b class="m">Votre passage à l’action</b>
+<div class="pv" data-p="dir"><p>Passez vos pilotes en revue. Pour chacun, une décision : étendre, corriger ou arrêter. Arrêter est une issue normale.</p></div>
+<div class="pv" data-p="drh"><p>Regardez qui participe aux pilotes en cours. S’il n’y a que des volontaires, faites entrer les équipes qui hériteront du processus.</p></div>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section id="p2">
+<div class="band" aria-hidden="true"><span class="sun" style="left: 42%"></span></div>
+<div class="w" style="padding-top: 56px; padding-bottom: 64px">
+<div style="display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: flex-start; margin-bottom: 40px">
+<div style="flex: 999 1 420px; min-width: 0">
+<p class="m" style="color: #4A40AE; margin-bottom: 14px">Partie II · Chapitres 5 à 7</p>
+<h2 class="d" style="font-size: clamp(2.3rem, 6.4vw, 3.7rem)">La méthode AiTo</h2>
+<p style="margin-top: 18px; max-width: 34em">La méthode décrit un travail de management, pas un projet informatique. C’est la partie à lire à deux, dirigeant.e et DRH : elle répartit les rôles entre vous.</p>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; padding-top: 4px">
+<p class="m" style="color: #4B4D6B; margin-bottom: 14px">À la fin de cette partie, vous saurez</p>
+<ul class="obj">
+<li>conduire un cycle en quatre gestes : cadrer, livrer, accompagner, mesurer</li>
+<li>dessiner le work chart d’un résultat dû au client</li>
+<li>reconnaître les décisions qui ne se délèguent pas</li>
+</ul>
+</div>
+</div>
+<div class="g">
+<article class="ch" id="c5">
+<div class="hd"><span class="m">Chapitre 05</span></div>
+<h3>Une méthode humaine et managériale, en cycles</h3>
+<p>La méthode AiTo tient en quatre gestes, répétés processus après processus : cadrer, livrer, accompagner, mesurer. Un cycle dure quelques semaines et se termine par une décision.</p>
+<button type="button" class="mo" data-more aria-expanded="false">En savoir plus</button>
+<div class="mr">
+<p class="k"><b class="m">À ne pas manquer</b>Les agents exécutent, les humains décident. Chaque tâche confiée à un agent a un responsable humain nommé.</p>
+<div class="a"><b class="m">Votre passage à l’action</b>
+<div class="pv" data-p="dir"><p>Rédigez la note de cadrage d’un premier cycle : un processus, un résultat chiffré, l’équipe, la date de la première revue.</p></div>
+<div class="pv" data-p="drh"><p>Préparez le troisième geste. Pour le processus retenu, écrivez ce que chacun ne fait plus, ce qu’il fait désormais et ce qu’il valide.</p></div>
+</div>
+</div>
+</article>
+<article class="ch" id="c6">
+<div class="hd"><span class="m">Chapitre 06</span><div class="pv" data-p="drh"><span class="m chip">Chapitre clé pour vous</span></div></div>
+<h3>De l’organigramme au work chart</h3>
+<p>L’organigramme dit qui rend compte à qui. Le work chart montre comment le travail se fait, tâche par tâche, entre personnes et agents. Le chapitre le déroule sur une demande de prix, qui passe de sept jours à quatre heures.</p>
+<button type="button" class="mo" data-more aria-expanded="false">En savoir plus</button>
+<div class="mr">
+<p class="k"><b class="m">À ne pas manquer</b>Le chapitre contient la section « Le DRH, nouveau bras droit du dirigeant ? ». Elle décrit cinq responsabilités nouvelles pour la fonction.</p>
+<div class="a"><b class="m">Votre passage à l’action</b>
+<div class="pv" data-p="dir"><p>Suivez une demande client réelle de bout en bout, montre en main. Notez le travail et les attentes, puis nommez la personne qui répond du résultat.</p></div>
+<div class="pv" data-p="drh"><p>Situez-vous sur les cinq responsabilités du DRH. Commencez par la première : tenir le work chart avec le directeur informatique.</p></div>
+</div>
+</div>
+</article>
+<article class="ch" id="c7">
+<div class="hd"><span class="m">Chapitre 07</span><div class="pv" data-p="dir"><span class="m chip">Chapitre clé pour vous</span></div><div class="pv" data-p="drh"><span class="m chip">Chapitre clé pour vous</span></div></div>
+<h3>Ce que seul le dirigeant peut décider</h3>
+<p>La méthode ne fonctionne que si le dirigeant choisit où commencer, tranche à chaque revue et rend compte à son conseil. Le chapitre liste cinq décisions qui n’appartiennent qu’à lui, et cinq signes que l’entreprise n’est pas prête.</p>
+<button type="button" class="mo" data-more aria-expanded="false">En savoir plus</button>
+<div class="mr">
+<p class="k"><b class="m">À ne pas manquer</b>Que faire du temps gagné ? Plus de clients servis, un meilleur service ou moins de coûts. Les trois réponses sont légitimes. Ne pas répondre ne l’est pas.</p>
+<div class="a"><b class="m">Votre passage à l’action</b>
+<div class="pv" data-p="dir"><p>Répondez par écrit aux cinq décisions du chapitre. Fixez ensuite la date de votre première revue mensuelle.</p></div>
+<div class="pv" data-p="drh"><p>Reprenez les cinq points de la section « Les ressources humaines, copilote ». Commencez par cartographier les compétences réellement mobilisées, au-delà des intitulés de poste.</p></div>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section id="p3">
+<div class="band" aria-hidden="true"><span class="sun" style="left: 62%"></span></div>
+<div class="w" style="padding-top: 56px; padding-bottom: 64px">
+<div style="display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: flex-start; margin-bottom: 40px">
+<div style="flex: 999 1 420px; min-width: 0">
+<p class="m" style="color: #4A40AE; margin-bottom: 14px">Partie III · Chapitres 8 à 14</p>
+<h2 class="d" style="font-size: clamp(2.3rem, 6.4vw, 3.7rem)">La Gap Map</h2>
+<p style="margin-top: 18px; max-width: 34em">La Gap Map est le tableau de bord de l’absorption. Un chapitre en pose le principe, quatre détaillent les dimensions, deux montrent comment passer des indicateurs aux chantiers, puis à l’indice. Gardez l’annexe A ouverte : vous la remplirez au fil des chapitres 9 à 12.</p>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; padding-top: 4px">
+<p class="m" style="color: #4B4D6B; margin-bottom: 14px">À la fin de cette partie, vous saurez</p>
+<ul class="obj">
+<li>lire une Gap Map en cinq minutes</li>
+<li>mesurer vos vingt indicateurs, même de façon imparfaite</li>
+<li>composer les chantiers d’un indicateur prioritaire</li>
+<li>calculer votre indice d’absorption</li>
+</ul>
+</div>
+</div>
+<div class="g">
+<article class="ch" id="c8">
+<div class="hd"><span class="m">Chapitre 08</span></div>
+<h3>Un tableau de bord équilibré pour l’absorption</h3>
+<p>La Gap Map reprend une forme que vous connaissez, le tableau de bord équilibré, et l’applique à l’absorption de l’IA. Le chapitre explique les trois statuts et la façon de lire la carte en cinq minutes.</p>
+<button type="button" class="mo" data-more aria-expanded="false">En savoir plus</button>
+<div class="mr">
+<p class="k"><b class="m">À ne pas manquer</b>Le statut suit la valeur mesurée, jamais l’activité. Un indicateur ne passe au vert que lorsque sa cible est atteinte.</p>
+<div class="a"><b class="m">Votre passage à l’action</b>
+<div class="pv" data-p="dir"><p>Ouvrez l’annexe A. De mémoire, donnez une couleur à chacun des vingt indicateurs. Vous préciserez ensuite.</p></div>
+<div class="pv" data-p="drh"><p>Faites le même exercice sur les cinq indicateurs People, puis comparez vos couleurs avec celles du dirigeant.</p></div>
+</div>
+</div>
+</article>
+<article class="ch" id="c9">
+<div class="hd"><span class="m">Chapitre 09</span></div>
+<h3>Finance : l’IA crée-t-elle une valeur mesurable ?</h3>
+<p>Ce chapitre met en regard ce que l’entreprise dépense pour l’IA et ce qu’elle en obtient. La plupart des dirigeants connaissent à peu près le premier chiffre. Très peu connaissent le second.</p>
+<button type="button" class="mo" data-more aria-expanded="false">En savoir plus</button>
+<div class="mr">
+<p class="k"><b class="m">À ne pas manquer</b>Le temps gagné n’est pas un gain. Une heure libérée ne vaut quelque chose que si elle sert à autre chose.</p>
+<div class="a"><b class="m">Votre passage à l’action</b>
+<div class="pv" data-p="dir"><p>Écrivez trois lignes : ce que vous payez chaque mois pour l’IA, ce que cela a remplacé, le temps libéré et ce que vous en avez fait.</p></div>
+<div class="pv" data-p="drh"><p>Calculez la part du budget IA qui va aux personnes et aux processus : formation, accompagnement, temps des managers. Comparez-la à la part des outils.</p></div>
+</div>
+</div>
+</article>
+<article class="ch" id="c10">
+<div class="hd"><span class="m">Chapitre 10</span></div>
+<h3>Business : vos clients voient-ils la différence ?</h3>
+<p>Tant que l’IA reste à l’intérieur de l’entreprise, sa valeur se limite à des économies. Ce chapitre mesure ce que le client reçoit, et met en garde contre l’automatisation faite contre lui.</p>
+<button type="button" class="mo" data-more aria-expanded="false">En savoir plus</button>
+<div class="mr">
+<p class="k"><b class="m">À ne pas manquer</b>Un cas d’usage ne compte que si quelqu’un l’utilise chaque jour et qu’une personne nommée en répond.</p>
+<div class="a"><b class="m">Votre passage à l’action</b>
+<div class="pv" data-p="dir"><p>Posez la même question à cinq clients : qu’est-ce qui a changé pour vous depuis six mois ? Si la réponse est « rien », la dimension est rouge.</p></div>
+<div class="pv" data-p="drh"><p>Sur les parcours client où l’IA intervient, listez les postes concernés. Vérifiez que le jugement et la conversation avec le client y restent humains.</p></div>
+</div>
+</div>
+</article>
+<article class="ch" id="c11">
+<div class="hd"><span class="m">Chapitre 11</span></div>
+<h3>Opérations : l’IA tourne-t-elle en production, en conformité ?</h3>
+<p>Ce chapitre sépare ce qui est montré de ce qui tourne. Il vérifie aussi que ce qui tourne est maîtrisé : quelqu’un en répond, les données sont fiables, les règles sont respectées. Il aborde le neuralese et le calendrier de l’AI Act.</p>
+<button type="button" class="mo" data-more aria-expanded="false">En savoir plus</button>
+<div class="mr">
+<p class="k"><b class="m">À ne pas manquer</b>Ce qu’un agent dit ou fait en votre nom vous engage. Chaque agent a un responsable, des traces relisibles et un moyen d’arrêt.</p>
+<div class="a"><b class="m">Votre passage à l’action</b>
+<div class="pv" data-p="dir"><p>Tenez le registre sur une page. Une ligne par outil d’IA : ce qu’il fait, sur quelles données, qui en répond, qui peut l’arrêter.</p></div>
+<div class="pv" data-p="drh"><p>Mesurez la charge qui reste aux équipes après automatisation : relire, corriger, traiter les exceptions. Un processus qui exige de tout relire n’est pas absorbé.</p></div>
+</div>
+</div>
+</article>
+<article class="ch" id="c12">
+<div class="hd"><span class="m">Chapitre 12</span><div class="pv" data-p="drh"><span class="m chip">Chapitre clé pour vous</span></div></div>
+<h3>People : vos équipes travaillent-elles autrement ?</h3>
+<p>Ce chapitre mesure ce qui a changé dans le travail des personnes. C’est là que se joue l’essentiel de l’effort, et c’est la dimension la moins mesurée.</p>
+<button type="button" class="mo" data-more aria-expanded="false">En savoir plus</button>
+<div class="mr">
+<p class="k"><b class="m">À ne pas manquer</b>L’usage hors cadre est un risque et un signal. Il montre où les équipes ont trouvé une utilité que l’entreprise n’a pas encore organisée.</p>
+<div class="a"><b class="m">Votre passage à l’action</b>
+<div class="pv" data-p="dir"><p>Regardez la ligne « sponsor et gouvernance ». Qui, à la direction, répond de l’absorption de l’IA devant votre conseil ? Écrivez son nom, et vérifiez que la revue mensuelle se tient.</p></div>
+<div class="pv" data-p="drh"><p>Renseignez les cinq indicateurs People. Pour l’adoption, mesurez deux choses : ce qui est utilisé dans le cadre, et ce qui l’est en dehors.</p></div>
+</div>
+</div>
+</article>
+<article class="ch" id="c13">
+<div class="hd"><span class="m">Chapitre 13</span></div>
+<h3>Des indicateurs aux chantiers</h3>
+<p>Un indicateur en écart ne se corrige pas par un seul projet. Il est porté par trois à cinq chantiers, pris dans cinq familles : processus, données, technologie, compétences, gouvernance et risques.</p>
+<button type="button" class="mo" data-more aria-expanded="false">En savoir plus</button>
+<div class="mr">
+<p class="k"><b class="m">À ne pas manquer</b>Le chantier dit quoi changer. Le cycle dit comment. Un ensemble de chantiers purement techniques est un signal d’alerte.</p>
+<div class="a"><b class="m">Votre passage à l’action</b>
+<div class="pv" data-p="dir"><p>Retenez trois à cinq indicateurs prioritaires. Pour chacun, vérifiez que les chantiers couvrent au moins deux familles et que leurs apports additionnés couvrent l’écart.</p></div>
+<div class="pv" data-p="drh"><p>Pour chaque indicateur prioritaire, proposez le chantier de la famille Compétences : formation, rôles ou recrutements, avec une échéance et un apport attendu.</p></div>
+</div>
+</div>
+</article>
+<article class="ch" id="c14">
+<div class="hd"><span class="m">Chapitre 14</span></div>
+<h3>L’indice d’absorption et le tableau de bord partagé</h3>
+<p>L’indice résume la carte en un chiffre. Le tableau de bord partagé la tient à jour et la met sous les yeux de ceux qui décident, en une seule version.</p>
+<button type="button" class="mo" data-more aria-expanded="false">En savoir plus</button>
+<div class="mr">
+<p class="k"><b class="m">À ne pas manquer</b>L’indice suit une tendance. Il ne sert pas à comparer deux entreprises, parce que chacune fixe ses propres cibles.</p>
+<div class="a"><b class="m">Votre passage à l’action</b>
+<div class="pv" data-p="dir"><p>Calculez votre premier indice, par dimension puis pour l’entreprise. Fixez la date de la première présentation à votre conseil.</p></div>
+<div class="pv" data-p="drh"><p>Calculez l’indice de la dimension People. Préparez ensuite ce que vous partagerez avec les équipes : la carte montre comment le travail change.</p></div>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section id="p4">
+<div class="band" aria-hidden="true"><span class="sun" style="left: 82%"></span></div>
+<div class="w" style="padding-top: 56px; padding-bottom: 64px">
+<div style="display: flex; flex-wrap: wrap; gap: 28px 64px; align-items: flex-start; margin-bottom: 40px">
+<div style="flex: 999 1 420px; min-width: 0">
+<p class="m" style="color: #4A40AE; margin-bottom: 14px">Partie IV · Chapitres 15 à 17</p>
+<h2 class="d" style="font-size: clamp(2.3rem, 6.4vw, 3.7rem)">Passer à l’action</h2>
+<p style="margin-top: 18px; max-width: 34em">Trois chapitres pour passer de la lecture à la décision. Si vous n’en lisez qu’un cette semaine, lisez le chapitre 15.</p>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; padding-top: 4px">
+<p class="m" style="color: #4B4D6B; margin-bottom: 14px">À la fin de cette partie, vous saurez</p>
+<ul class="obj">
+<li>situer votre entreprise avec le test en dix questions</li>
+<li>installer votre Gap Map en un trimestre</li>
+<li>adapter la méthode à la taille de votre entreprise</li>
+</ul>
+</div>
+</div>
+<div class="g">
+<article class="ch" id="c15">
+<div class="hd"><span class="m">Chapitre 15</span><div class="pv" data-p="dir"><span class="m chip">Chapitre clé pour vous</span></div></div>
+<h3>Le test du dirigeant en dix questions</h3>
+<p>Dix questions, dix minutes, un score sur 20. Le test dit si votre entreprise sait où elle en est de l’absorption de l’IA, ou si elle le suppose.</p>
+<button type="button" class="mo" data-more aria-expanded="false">En savoir plus</button>
+<div class="mr">
+<p class="k"><b class="m">À ne pas manquer</b>« Je ne sais pas » vaut « non ». Ce que la direction ne mesure pas, elle ne le pilote pas.</p>
+<div class="a"><b class="m">Votre passage à l’action</b>
+<div class="pv" data-p="dir"><p>Faites le test seul, sans rien vérifier. Faites-le ensuite passer à chaque membre du comité de direction, séparément, et comparez.</p></div>
+<div class="pv" data-p="drh"><p>Faites le test de votre côté. Comparez vos réponses à celles du dirigeant, surtout sur les questions 8 à 10 : les écarts sont une information en soi.</p></div>
+</div>
+</div>
+</article>
+<article class="ch" id="c16">
+<div class="hd"><span class="m">Chapitre 16</span><div class="pv" data-p="dir"><span class="m chip">Chapitre clé pour vous</span></div></div>
+<h3>Installer votre Gap Map en sept étapes</h3>
+<p>Sept étapes mènent d’une page blanche à une première présentation au conseil. Un trimestre suffit pour les parcourir une première fois.</p>
+<button type="button" class="mo" data-more aria-expanded="false">En savoir plus</button>
+<div class="mr">
+<p class="k"><b class="m">À ne pas manquer</b>On mesure avant de fixer les cibles. Une cible fixée sans connaître le point de départ est un souhait.</p>
+<div class="a"><b class="m">Votre passage à l’action</b>
+<div class="pv" data-p="dir"><p>Inscrivez dans votre agenda la revue mensuelle des trois prochains mois. La carte tient dans la durée si vous la tenez vous-même.</p></div>
+<div class="pv" data-p="drh"><p>Préparez l’étape 5 : un responsable par chantier, et la composition du premier cercle humain-IA.</p></div>
+</div>
+</div>
+</article>
+<article class="ch" id="c17">
+<div class="hd"><span class="m">Chapitre 17</span></div>
+<h3>De la PME au groupe coté : adapter la méthode à sa taille</h3>
+<p>Les quatre dimensions, les vingt indicateurs et les trois statuts ne changent pas avec la taille. Ce qui change : qui porte la carte, comment on mesure et combien de chantiers on ouvre.</p>
+<button type="button" class="mo" data-more aria-expanded="false">En savoir plus</button>
+<div class="mr">
+<p class="k"><b class="m">À ne pas manquer</b>Une PME qui a réorganisé un seul processus autour d’un agent a parfois plus absorbé qu’un groupe qui a distribué dix mille licences.</p>
+<div class="a"><b class="m">Votre passage à l’action</b>
+<div class="pv" data-p="dir"><p>Trouvez votre colonne dans le tableau du chapitre : PME, entreprise de taille intermédiaire ou grand groupe. Choisissez vos premiers indicateurs en conséquence.</p></div>
+<div class="pv" data-p="drh"><p>Regardez l’indicateur « compétences IA clés ». S’il est rouge, décidez ce qui se traite en interne et ce qui se traite avec un partenaire.</p></div>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+
+<section id="apres">
+<div class="band" aria-hidden="true"><span class="sun" style="left: calc(100% - 42px)"></span></div>
+<div class="w" style="display: flex; flex-wrap: wrap; gap: 40px 72px; padding-top: 56px; padding-bottom: 72px">
+<div style="flex: 999 1 420px; min-width: 0">
+<p class="m" style="color: #4A40AE; margin-bottom: 14px">Après la lecture</p>
+<h2 class="d" style="font-size: clamp(2.3rem, 6.4vw, 3.7rem)">Trois gestes dès cette semaine</h2>
+<p style="margin-top: 18px; max-width: 34em">La conclusion du livre tient en une phrase : l’écart se creuse par défaut, il se referme par décision. Aucun de ces gestes ne demande d’attendre.</p>
+<div class="pv" data-p="dir"><ul class="obj" style="margin-top: 20px; font-size: 1.15rem; max-width: 32em">
+<li>Faire le test du chapitre 15, seul, puis avec votre comité de direction.</li>
+<li>Vous désigner comme sponsor, et fixer la date de la première revue.</li>
+<li>Choisir le processus par lequel commencer : celui qui pèse le plus sur vos clients ou sur vos comptes.</li>
+</ul></div>
+<div class="pv" data-p="drh"><ul class="obj" style="margin-top: 20px; font-size: 1.15rem; max-width: 32em">
+<li>Faire le test du chapitre 15, puis comparer vos réponses à celles du dirigeant.</li>
+<li>Demander la date de la première revue mensuelle, et y prendre place.</li>
+<li>Proposer un premier work chart : un résultat dû au client, suivi tâche par tâche.</li>
+</ul></div>
+</div>
+<div style="flex: 1 1 320px; min-width: 0">
+<p class="m" style="color: #4B4D6B">À garder sous la main</p>
+<ul class="obj">
+<li>Annexe A : votre Gap Map à remplir, avec les vingt indicateurs.</li>
+<li>Annexe B : le brief de diagnostic, pour préparer les trois premières semaines.</li>
+<li>Le glossaire et les sources, en fin d’ouvrage.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section style="background: #131530; color: #EFEEF4">
+<div class="w" style="padding-top: 64px; padding-bottom: 72px">
+<p class="m" style="color: #9D98DE; margin-bottom: 14px">L’auteur vous accompagne</p>
+<h2 class="d" style="font-size: clamp(2rem, 5.6vw, 3.1rem)">Une question pendant votre lecture ?</h2>
+<p style="color: #C9C7E6; max-width: 34em; margin-top: 18px">Franck Bennardi, inventeur de la méthode AiTo et de la Gap Map, répond directement aux lecteurs sur WhatsApp. Dites-lui où vous en êtes dans le livre et ce qui bloque dans votre entreprise.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 28px">
+<a class="btn s" href="https://wa.me/33631480011">WhatsApp · 06&nbsp;31&nbsp;48&nbsp;00&nbsp;11</a>
+<a href="mailto:hello@aito.ceo" style="color: #EFEEF4; display: inline-flex; align-items: center; min-height: 44px">hello@aito.ceo</a>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer style="background: #131530; color: #C9C7E6; border-top: 1px solid rgba(157,152,222,.3); font-size: 16px">
+<div class="w" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; padding-top: 26px; padding-bottom: 32px">
+<div><span style="font-family: Archivo, Arial, sans-serif; font-stretch: 125%; font-weight: 700; font-size: 20px; color: #EFEEF4">AiTo</span> <span class="m" style="color: #9D98DE; margin-left: 10px">Transforming Organisations</span></div>
+<div>Nice, France 🇫🇷 · <a href="https://www.aito.ceo" style="color: #EFEEF4">www.aito.ceo</a></div>
+<div>© 2026 Franck Bennardi</div>
+</div>
+</footer>
+
+</div>
+<script>
+(function () {
+  var body = document.body;
+  function setPersona(p) {
+    body.setAttribute('data-persona', p);
+    document.querySelectorAll('.tg').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === p));
+    });
+    try { localStorage.setItem('aito-lecture', p); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('aito-lecture'); } catch (e) {}
+  setPersona(saved === 'drh' ? 'drh' : 'dir');
+  document.querySelectorAll('.tg').forEach(function (b) {
+    b.addEventListener('click', function () { setPersona(b.getAttribute('data-set')); });
+  });
+  document.querySelectorAll('[data-more]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var open = b.closest('.ch').classList.toggle('open');
+      b.setAttribute('aria-expanded', String(open));
+      b.textContent = open ? 'Réduire' : 'En savoir plus';
+    });
+  });
+  var mapBtn = document.querySelector('[data-map]');
+  if (mapBtn) {
+    mapBtn.addEventListener('click', function () {
+      var open = document.querySelector('.map').classList.toggle('open');
+      mapBtn.setAttribute('aria-expanded', String(open));
+      mapBtn.textContent = open ? 'Réduire' : 'Voir les vingt indicateurs';
+    });
+  }
+})();
+</script>
+</body>
+</html>
