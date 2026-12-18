@@ -14,6 +14,7 @@ process.env.SITE_URL = 'https://livre.test';
 const { default: webhook } = await import('../api/stripe-webhook.js');
 const { default: telecharger } = await import('../api/telecharger.js');
 const { default: relance } = await import('../api/relance.js');
+const { default: annonce } = await import('../api/annonce-parcours.js');
 const { verifyStripeSignature } = await import('../api/_lib/stripe.js');
 
 let rows;
@@ -361,4 +362,36 @@ test('copies d\'historique : un échec d\'envoi ne marque rien et sera retenté'
   assert.deepEqual(await (await relance.fetch(new Request('https://livre.test/api/relance'))).json(), {
     pending: 0, sent: 0, failed: 0, copies: 1,
   });
+});
+
+test('annonce du parcours : seuls les acheteurs livrés avant l\'ajout du lien la reçoivent, une fois', async () => {
+  process.env.EMAIL_BCC = 'hello@aito.ceo';
+  const row = (id, email, sentAt) => ({ id, created_at: '2026-12-17T10:00:00.000Z', stripe_session_id: id, email, email_sent_at: sentAt });
+  rows.push(
+    row('cs_live_1', 'a@exemple.fr', '2026-12-17T16:30:00.000Z'),
+    row('cs_live_2', 'b@exemple.fr', '2026-12-18T11:11:14.879Z'),
+    row('cs_live_3', 'c@exemple.fr', '2026-12-18T15:00:00.000Z'), // livré après l'ajout du lien
+    row('cs_live_4', 'd@exemple.fr', null), // jamais livré
+  );
+
+  // Sans le paramètre d'envoi : un simple décompte.
+  const count = await annonce.fetch(new Request('https://livre.test/api/annonce-parcours'));
+  assert.deepEqual(await count.json(), { eligible: 2 });
+  assert.equal(emails.length, 0);
+
+  const sent = await annonce.fetch(new Request('https://livre.test/api/annonce-parcours?envoyer=1'));
+  assert.equal(sent.status, 200);
+  assert.deepEqual(await sent.json(), { eligible: 2, sent: 2, failed: 0 });
+  assert.deepEqual(emails.map((email) => email.to), [['a@exemple.fr'], ['b@exemple.fr']]);
+  assert.deepEqual(emails.map((email) => email.idempotencyKey), ['parcours/cs_live_1', 'parcours/cs_live_2']);
+  for (const email of emails) {
+    assert.deepEqual(email.bcc, ['hello@aito.ceo']);
+    assert.equal(email.from, 'Franck Bennardi <hello@aito.ceo>');
+    assert.equal(email.subject, 'Votre parcours de lecture pour « Absorber l\'IA »');
+    assert.ok(email.html.includes('<a href="https://bienvenue.aito.ceo"'));
+    assert.ok(email.text.includes('https://bienvenue.aito.ceo'));
+    assert.ok(!email.html.includes('/api/telecharger'));
+  }
+
+  assert.equal((await annonce.fetch(new Request('https://livre.test/api/annonce-parcours', { method: 'POST' }))).status, 405);
 });
