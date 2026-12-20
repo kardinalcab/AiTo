@@ -85,7 +85,7 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px 16px}
 .fields label{display:flex;flex-direction:column;gap:6px;font-family:var(--sans);font-weight:600;font-size:15px}
 .fields .wide{grid-column:1/-1}
-.fields i{font-family:var(--mono);font-style:normal;font-weight:400;font-size:12px;color:var(--muted);margin-left:6px}
+.fields i{font-family:var(--mono);font-style:normal;font-weight:400;font-size:12px;color:var(--muted);margin-left:2px}
 .fields input,.fields select{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--navy);font-family:var(--sans);font-weight:500;font-size:16px}
 .fields input:focus-visible,.fields select:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 .gate .err{font-family:var(--sans);font-weight:600;font-size:15px;line-height:1.35;color:var(--ko)}
@@ -218,8 +218,8 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 <label><span>Nom</span><input id="nom" type="text" autocomplete="family-name" required maxlength="80"></label>
 <label><span>E-mail</span><input id="email" type="email" autocomplete="email" inputmode="email" required maxlength="254"></label>
 <label><span>Mobile</span><input id="mobile" type="tel" autocomplete="tel" inputmode="tel" required minlength="8" maxlength="24" pattern="\+?[0-9 .\(\)\-]{8,24}" title="Votre numéro de mobile, par exemple 06 12 34 56 78"></label>
-<label class="wide"><span>Entreprise<i>facultatif</i></span><input id="entreprise" type="text" autocomplete="organization" maxlength="120"></label>
-<label><span>Effectif<i>facultatif</i></span>
+<label class="wide"><span>Entreprise <i>facultatif</i></span><input id="entreprise" type="text" autocomplete="organization" maxlength="120"></label>
+<label><span>Effectif <i>facultatif</i></span>
 <select id="taille">
 <option value="">Ne pas préciser</option>
 <option value="1-9">Moins de 10 salariés</option>
@@ -229,7 +229,7 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 <option value="5000+">5 000 salariés et plus</option>
 </select>
 </label>
-<label><span>Secteur<i>facultatif</i></span>
+<label><span>Secteur <i>facultatif</i></span>
 <select id="secteur">
 <option value="">Ne pas préciser</option>
 <option value="industrie">Industrie</option>
