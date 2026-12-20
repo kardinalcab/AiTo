@@ -195,7 +195,7 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 <ul class="facts" id="intro-facts">
 <li><b>Pour dirigeant.e.s et DRH</b>À remplir seul ou à deux, la dimension People revenant au DRH.</li>
 <li><b>Un seul indice</b>Une note et une carte pour toute l’entreprise, quel que soit votre rôle.</li>
-<li><b>Sans inscription</b>Vos réponses restent dans votre navigateur.</li>
+<li><b>Sans inscription</b>Réponses anonymes&nbsp;: ni nom, ni e-mail, ni entreprise.</li>
 </ul>
 <div class="row"><button class="btn violet" id="start" type="button">Commencer le diagnostic</button></div>
 </div>
@@ -308,7 +308,7 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 <footer class="foot">
 <div class="wrap">
 <span>AiTo · Nice, France 🇫🇷 · <a href="mailto:hello@aito.ceo">hello@aito.ceo</a></span>
-<span>Vos réponses restent dans votre navigateur et dans les liens que vous partagez. Rien n’est envoyé à AiTo.</span>
+<span>Vos réponses sont enregistrées sans nom, sans e-mail et sans entreprise. Elles servent au baromètre AiTo de l’AI Absorption.</span>
 </div>
 </footer>
 
@@ -360,6 +360,10 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
   var KEY = 'aito-diagnostic';
   var PUBLIC = 'https://www.aito.ceo/diagnostic/';
   var BASE = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : PUBLIC;
+  /* Baromètre : dépôt anonyme des vingt réponses. Clé publique, en écriture seule. */
+  var STORE = 'https://sdstqjurtrffdcmrgdtk.supabase.co/rest/v1/diagnostic_reponses';
+  var STORE_KEY = 'sb_publishable_2h7WtwLtXmwj9pJZyFY3cw_O6wlKSEK';
+  var SENT = 'aito-diagnostic-envoi';
 
   var answers = [];
   for (var a = 0; a < 20; a++) answers.push(null);
@@ -389,6 +393,22 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
     } catch (e) {}
   }
   function forget() { try { localStorage.removeItem(KEY); } catch (e) {} }
+
+  /* Une carte terminée est déposée une fois ; la même carte n'est pas renvoyée. */
+  function record(code, duo) {
+    if (!/^[gorn]{20}$/.test(code) || !window.fetch) return;
+    try { if (localStorage.getItem(SENT) === code) return; } catch (e) {}
+    try {
+      fetch(STORE, {
+        method: 'POST',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json', 'apikey': STORE_KEY, 'Prefer': 'return=minimal' },
+        body: JSON.stringify({ reponses: code, mode: duo ? 'duo' : 'solo' })
+      }).then(function (res) {
+        if (res.ok) { try { localStorage.setItem(SENT, code); } catch (e) {} }
+      }, function () {});
+    } catch (e) {}
+  }
 
   function encode(arr, n) {
     var s = '';
@@ -729,6 +749,7 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
     if (countAnswered(step * 5, step * 5 + 5) < 5) return;
     if (step < 3) { step++; renderStep(); return; }
     setHash('r=' + encode(answers, 20));
+    record(encode(answers, 20), mode === 'drh');
     renderResult();
   });
   $('invite').addEventListener('click', function () {
