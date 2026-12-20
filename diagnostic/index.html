@@ -79,6 +79,19 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 .pts.g{background:var(--ok)}.pts.o{background:var(--mid);color:var(--navy)}.pts.r{background:var(--ko)}.pts.n{background:var(--muted)}
 .small{font-size:16px;line-height:1.5;color:var(--ink2);max-width:40em}
 
+.gate{background:#fff;color:var(--navy);padding:clamp(20px,3vw,32px);max-width:760px;display:flex;flex-direction:column;gap:18px}
+.gate h2{font-size:clamp(22px,2.6vw,28px);line-height:1.15;font-weight:700}
+.gate-form{display:flex;flex-direction:column;gap:18px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px 16px}
+.fields label{display:flex;flex-direction:column;gap:6px;font-family:var(--sans);font-weight:600;font-size:15px}
+.fields .wide{grid-column:1/-1}
+.fields i{font-family:var(--mono);font-style:normal;font-weight:400;font-size:12px;color:var(--muted);margin-left:6px}
+.fields input,.fields select{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--navy);font-family:var(--sans);font-weight:500;font-size:16px}
+.fields input:focus-visible,.fields select:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.gate .err{font-family:var(--sans);font-weight:600;font-size:15px;line-height:1.35;color:var(--ko)}
+.gate .legal{font-size:14px;line-height:1.45;color:var(--ink2)}
+.known{display:flex;flex-direction:column;gap:16px;font-size:18px;line-height:1.45}
+.known a{font-family:var(--sans);font-weight:500;font-size:15px}
 /* Étapes */
 .step{padding-block:clamp(28px,5vw,56px) clamp(40px,6vw,72px);flex:1}
 .step .wrap{display:flex;flex-direction:column;gap:22px;max-width:860px}
@@ -109,13 +122,6 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 .opt.o input:checked+span{color:var(--navy)}
 .opt.n input:checked+span{background:var(--muted);border-color:var(--muted)}
 .opt input:checked+span::before{background:currentColor}
-.baro{background:#EFEEF4;border:1px solid var(--line);padding:18px clamp(16px,2.4vw,24px);display:flex;flex-direction:column;gap:12px}
-.baro legend{float:left;width:100%;color:var(--violet)}
-.baro .help{clear:both;font-size:16px;line-height:1.4;color:var(--ink2)}
-.selects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px 16px}
-.selects label{display:flex;flex-direction:column;gap:6px;font-family:var(--sans);font-weight:600;font-size:15px}
-.selects select{width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--navy);font-family:var(--sans);font-weight:500;font-size:16px}
-.selects select:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 .stepnav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding-top:6px}
 .left{font-family:var(--mono);font-size:13px;color:var(--muted)}
 
@@ -202,9 +208,54 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 <ul class="facts" id="intro-facts">
 <li><b>Pour dirigeant.e.s et DRH</b>À remplir seul ou à deux, la dimension People revenant au DRH.</li>
 <li><b>Un seul indice</b>Une note et une carte pour toute l’entreprise, quel que soit votre rôle.</li>
-<li><b>Sans inscription</b>Réponses anonymes&nbsp;: ni nom, ni e-mail, ni entreprise.</li>
+<li><b>Gratuit</b>Vos coordonnées suffisent pour y accéder.</li>
 </ul>
-<div class="row"><button class="btn violet" id="start" type="button">Commencer le diagnostic</button></div>
+<div class="gate" id="gate">
+<form class="gate-form" id="gate-form">
+<h2 id="gate-title">Vos coordonnées pour accéder au diagnostic</h2>
+<div class="fields">
+<label><span>Prénom</span><input id="prenom" type="text" autocomplete="given-name" required maxlength="80"></label>
+<label><span>Nom</span><input id="nom" type="text" autocomplete="family-name" required maxlength="80"></label>
+<label><span>E-mail</span><input id="email" type="email" autocomplete="email" inputmode="email" required maxlength="254"></label>
+<label><span>Mobile</span><input id="mobile" type="tel" autocomplete="tel" inputmode="tel" required minlength="8" maxlength="24" pattern="\+?[0-9 .\(\)\-]{8,24}" title="Votre numéro de mobile, par exemple 06 12 34 56 78"></label>
+<label class="wide"><span>Entreprise<i>facultatif</i></span><input id="entreprise" type="text" autocomplete="organization" maxlength="120"></label>
+<label><span>Effectif<i>facultatif</i></span>
+<select id="taille">
+<option value="">Ne pas préciser</option>
+<option value="1-9">Moins de 10 salariés</option>
+<option value="10-49">10 à 49 salariés</option>
+<option value="50-249">50 à 249 salariés</option>
+<option value="250-4999">250 à 4 999 salariés</option>
+<option value="5000+">5 000 salariés et plus</option>
+</select>
+</label>
+<label><span>Secteur<i>facultatif</i></span>
+<select id="secteur">
+<option value="">Ne pas préciser</option>
+<option value="industrie">Industrie</option>
+<option value="construction">Construction et immobilier</option>
+<option value="commerce">Commerce et distribution</option>
+<option value="transport">Transport et logistique</option>
+<option value="tourisme">Hôtellerie, restauration, tourisme</option>
+<option value="numerique">Numérique et télécoms</option>
+<option value="finance">Banque, assurance, finance</option>
+<option value="services">Conseil et services aux entreprises</option>
+<option value="sante">Santé et action sociale</option>
+<option value="energie">Énergie et environnement</option>
+<option value="public">Secteur public, éducation, associations</option>
+<option value="autre">Autre</option>
+</select>
+</label>
+</div>
+<p class="err" id="gate-err" role="alert" hidden></p>
+<div class="row"><button class="btn violet" id="start" type="submit">Commencer le diagnostic</button></div>
+<p class="legal">AiTo enregistre ces coordonnées avec vos réponses et peut vous recontacter au sujet de votre diagnostic et de la méthode AiTo. Pour vous y opposer ou les faire supprimer&nbsp;: <a href="mailto:hello@aito.ceo">hello@aito.ceo</a>.</p>
+</form>
+<div class="known" id="known" hidden>
+<p id="known-text"></p>
+<div class="row"><button class="btn violet" id="resume" type="button">Commencer le diagnostic</button><a id="change" href="#">Modifier mes coordonnées</a></div>
+</div>
+</div>
 </div>
 </section>
 <section class="scale">
@@ -234,39 +285,6 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 <p class="done" id="invite-done" hidden>Lien prêt. Votre DRH complétera la dimension People et verra la carte entière.</p>
 </div>
 <div class="items" id="items"></div>
-<fieldset class="baro" id="baro" hidden>
-<legend class="mono">Pour le baromètre · facultatif</legend>
-<p class="help">Deux précisions pour situer votre entreprise dans le baromètre AiTo. Vous pouvez les laisser vides.</p>
-<div class="selects">
-<label>Effectif
-<select id="taille">
-<option value="">Ne pas préciser</option>
-<option value="1-9">Moins de 10 salariés</option>
-<option value="10-49">10 à 49 salariés</option>
-<option value="50-249">50 à 249 salariés</option>
-<option value="250-4999">250 à 4 999 salariés</option>
-<option value="5000+">5 000 salariés et plus</option>
-</select>
-</label>
-<label>Secteur
-<select id="secteur">
-<option value="">Ne pas préciser</option>
-<option value="industrie">Industrie</option>
-<option value="construction">Construction et immobilier</option>
-<option value="commerce">Commerce et distribution</option>
-<option value="transport">Transport et logistique</option>
-<option value="tourisme">Hôtellerie, restauration, tourisme</option>
-<option value="numerique">Numérique et télécoms</option>
-<option value="finance">Banque, assurance, finance</option>
-<option value="services">Conseil et services aux entreprises</option>
-<option value="sante">Santé et action sociale</option>
-<option value="energie">Énergie et environnement</option>
-<option value="public">Secteur public, éducation, associations</option>
-<option value="autre">Autre</option>
-</select>
-</label>
-</div>
-</fieldset>
 <div class="stepnav">
 <button class="btn ghost" id="prev" type="button">Précédent</button>
 <span class="left" id="left" aria-live="polite"></span>
@@ -348,7 +366,7 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 <footer class="foot">
 <div class="wrap">
 <span>AiTo · Nice, France 🇫🇷 · <a href="mailto:hello@aito.ceo">hello@aito.ceo</a></span>
-<span>Vos réponses sont enregistrées sans nom, sans e-mail et sans entreprise. Elles servent au baromètre AiTo de l’AI Absorption.</span>
+<span>AiTo enregistre vos coordonnées et vos réponses, et peut vous recontacter. Opposition ou suppression&nbsp;: <a href="mailto:hello@aito.ceo">hello@aito.ceo</a>.</span>
 </div>
 </footer>
 
@@ -400,16 +418,21 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
   var KEY = 'aito-diagnostic';
   var PUBLIC = 'https://www.aito.ceo/diagnostic/';
   var BASE = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : PUBLIC;
-  /* Baromètre : dépôt anonyme des vingt réponses. Clé publique, en écriture seule. */
+  /* Dépôt des coordonnées puis de la carte terminée. Clé publique, en écriture seule. */
   var STORE = 'https://sdstqjurtrffdcmrgdtk.supabase.co/rest/v1/diagnostic_reponses';
   var STORE_KEY = 'sb_publishable_2h7WtwLtXmwj9pJZyFY3cw_O6wlKSEK';
   var SENT = 'aito-diagnostic-envoi';
+  var CONTACTS = 'https://sdstqjurtrffdcmrgdtk.supabase.co/rest/v1/diagnostic_contacts';
+  var WHO = 'aito-diagnostic-contact';
+  var FIELDS = ['prenom', 'nom', 'email', 'mobile', 'entreprise', 'taille', 'secteur'];
 
   var answers = [];
   for (var a = 0; a < 20; a++) answers.push(null);
   var mode = 'solo';      // 'solo' : parcours complet · 'drh' : invité par le dirigeant · 'shared' : carte reçue
   var step = 0;
   var cardBlob = null;
+  var contact = null;     // { id, prenom, taille, secteur } une fois les coordonnées déposées
+  var invitePar = null;   // identifiant du contact qui a envoyé l'invitation
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) {
@@ -439,8 +462,11 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
     if (!/^[gorn]{20}$/.test(code) || !window.fetch) return;
     try { if (localStorage.getItem(SENT) === code) return; } catch (e) {}
     var row = { reponses: code, mode: duo ? 'duo' : 'solo' };
-    if ($('taille').value) row.taille = $('taille').value;
-    if ($('secteur').value) row.secteur = $('secteur').value;
+    if (contact) {
+      row.contact_id = contact.id;
+      if (contact.taille) row.taille = contact.taille;
+      if (contact.secteur) row.secteur = contact.secteur;
+    }
     try {
       fetch(STORE, {
         method: 'POST',
@@ -451,6 +477,30 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
         if (res.ok) { try { localStorage.setItem(SENT, code); } catch (e) {} }
       }, function () {});
     } catch (e) {}
+  }
+
+  /* Coordonnées : obligatoires pour entrer, gardées au minimum sur l'appareil */
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var b = new Uint8Array(16), h = [];
+    crypto.getRandomValues(b);
+    b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+    for (var i = 0; i < 16; i++) h.push((b[i] + 256).toString(16).slice(1));
+    return h.slice(0, 4).join('') + '-' + h.slice(4, 6).join('') + '-' + h.slice(6, 8).join('') + '-' + h.slice(8, 10).join('') + '-' + h.slice(10).join('');
+  }
+  function loadContact() {
+    try {
+      var c = JSON.parse(localStorage.getItem(WHO) || 'null');
+      if (c && /^[0-9a-f-]{36}$/.test(c.id) && typeof c.prenom === 'string') contact = c;
+    } catch (e) {}
+  }
+  function gateError(msg) {
+    $('gate-err').textContent = msg || '';
+    $('gate-err').hidden = !msg;
+  }
+  function enter() {
+    step = mode === 'drh' ? 3 : firstOpenStep();
+    renderStep();
   }
 
   function encode(arr, n) {
@@ -503,7 +553,6 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
       note.hidden = true;
     }
     $('invite-done').hidden = true;
-    $('baro').hidden = step !== 3;
 
     var box = $('items');
     box.textContent = '';
@@ -760,32 +809,77 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
   function startFresh() {
     for (var i = 0; i < 20; i++) answers[i] = null;
     mode = 'solo';
-    $('taille').value = '';
-    $('secteur').value = '';
     forget();
     setHash('');
     setIntro();
     show('intro');
   }
   function setIntro() {
+    var label;
     if (mode === 'drh') {
       $('intro-eyebrow').textContent = 'AiTo Gap Map · Votre dirigeant.e vous passe la main';
       $('intro-title').textContent = 'Il reste la dimension People. C’est la vôtre.';
       $('intro-lead').textContent = 'Finance, Business et Opérations sont déjà remplies. Complétez les cinq indicateurs People, en une minute, pour voir la Gap Map entière et l’indice d’absorption de l’entreprise.';
       $('intro-facts').hidden = true;
-      $('start').textContent = 'Compléter la dimension People';
+      $('gate-title').textContent = 'Vos coordonnées pour compléter la carte';
+      label = 'Compléter la dimension People';
     } else {
       $('intro-eyebrow').textContent = 'Diagnostic gratuit · AiTo Gap Map';
       $('intro-title').textContent = 'Mesurez l’AI Absorption de votre entreprise en 3 minutes.';
       $('intro-lead').textContent = 'Vingt indicateurs, quatre dimensions, trois couleurs. Vous repartez avec la Gap Map de votre entreprise et son indice d’absorption, en note sur 20.';
       $('intro-facts').hidden = false;
-      $('start').textContent = countAnswered(0, 20) > 0 ? 'Reprendre le diagnostic' : 'Commencer le diagnostic';
+      $('gate-title').textContent = 'Vos coordonnées pour accéder au diagnostic';
+      label = countAnswered(0, 20) > 0 ? 'Reprendre le diagnostic' : 'Commencer le diagnostic';
     }
+    $('start').textContent = label;
+    $('resume').textContent = label;
+    $('start').disabled = false;
+    gateError('');
+    $('gate-form').hidden = !!contact;
+    $('known').hidden = !contact;
+    if (contact) $('known-text').textContent = 'Bonjour ' + contact.prenom + ', vos coordonnées sont déjà enregistrées sur cet appareil.';
   }
 
-  $('start').addEventListener('click', function () {
-    step = mode === 'drh' ? 3 : firstOpenStep();
-    renderStep();
+  $('gate-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var f = {}, err = '';
+    FIELDS.forEach(function (k) { f[k] = $(k).value.replace(/\s+/g, ' ').replace(/^ | $/g, ''); });
+    if (!f.prenom || !f.nom) err = 'Indiquez votre prénom et votre nom.';
+    else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email)) err = 'Vérifiez votre adresse e-mail.';
+    else if (!/^\+?[0-9 .()\-]{8,24}$/.test(f.mobile) || f.mobile.replace(/\D/g, '').length < 8) err = 'Vérifiez votre numéro de mobile.';
+    if (err) { gateError(err); return; }
+    var row = { id: uuid(), prenom: f.prenom, nom: f.nom, email: f.email, mobile: f.mobile, origine: mode === 'drh' ? 'invitation' : 'direct' };
+    if (f.entreprise) row.entreprise = f.entreprise;
+    if (f.taille) row.taille = f.taille;
+    if (f.secteur) row.secteur = f.secteur;
+    if (mode === 'drh' && invitePar) row.invite_par = invitePar;
+    var btn = $('start'), label = btn.textContent;
+    function fail() {
+      btn.disabled = false; btn.textContent = label;
+      gateError('L’enregistrement n’a pas abouti. Vérifiez votre connexion, puis réessayez.');
+    }
+    gateError('');
+    btn.disabled = true; btn.textContent = 'Un instant…';
+    if (!window.fetch) { fail(); return; }
+    fetch(CONTACTS, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': STORE_KEY, 'Prefer': 'return=minimal' },
+      body: JSON.stringify(row)
+    }).then(function (res) {
+      if (!res.ok) { fail(); return; }
+      contact = { id: row.id, prenom: f.prenom, taille: f.taille, secteur: f.secteur };
+      try { localStorage.setItem(WHO, JSON.stringify(contact)); } catch (e) {}
+      btn.disabled = false; btn.textContent = label;
+      enter();
+    }, fail);
+  });
+  $('resume').addEventListener('click', enter);
+  $('change').addEventListener('click', function (e) {
+    e.preventDefault();
+    contact = null;
+    try { localStorage.removeItem(WHO); } catch (err) {}
+    setIntro();
+    $('prenom').focus();
   });
   $('prev').addEventListener('click', function () {
     if (step === 0) { setIntro(); show('intro'); return; }
@@ -799,7 +893,7 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
     renderResult();
   });
   $('invite').addEventListener('click', function () {
-    var url = BASE + '#i=' + encode(answers, 15);
+    var url = BASE + '#i=' + encode(answers, 15) + (contact ? '.' + contact.id : '');
     shareLink('Notre Gap Map : la dimension People',
       'J’ai rempli trois dimensions de notre Gap Map IA : Finance, Business et Opérations. Il reste People, celle des RH : cinq indicateurs, une minute.',
       url, function () { $('invite-done').hidden = false; });
@@ -831,6 +925,7 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
   function boot() {
     var h = location.hash.replace(/^#/, '');
     var m;
+    loadContact();
     if ((m = /^r=([gorn]{20})$/.exec(h))) {
       var mine = null;
       try { mine = localStorage.getItem(KEY); } catch (e) {}
@@ -839,8 +934,9 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
       renderResult();
       return;
     }
-    if ((m = /^i=([gorn]{15})$/.exec(h))) {
+    if ((m = /^i=([gorn]{15})(?:\.([0-9a-f-]{36}))?$/.exec(h))) {
       decode(m[1]);
+      invitePar = m[2] || null;
       mode = 'drh';
       setIntro();
       show('intro');
@@ -852,7 +948,7 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
   }
   window.addEventListener('hashchange', function () {
     var h = location.hash.replace(/^#/, '');
-    if (/^(r=[gorn]{20}|i=[gorn]{15})$/.test(h)) { for (var i = 0; i < 20; i++) answers[i] = null; boot(); }
+    if (/^(r=[gorn]{20}|i=[gorn]{15}(\.[0-9a-f-]{36})?)$/.test(h)) { for (var i = 0; i < 20; i++) answers[i] = null; boot(); }
   });
   boot();
 })();
