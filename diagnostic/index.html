@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnostic AI Absorption · AiTo</title>
+<meta name="description" content="Vingt indicateurs, quatre dimensions, trois minutes : calculez l’indice d’absorption de l’IA de votre entreprise avec l’AiTo Gap Map.">
+<meta property="og:title" content="Mesurez l’AI Absorption de votre entreprise en 3 minutes">
+<meta property="og:description" content="Vingt indicateurs, quatre dimensions, un indice sur 20. Le diagnostic gratuit de l’AiTo Gap Map, pour dirigeant.e.s et DRH.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.aito.ceo/diagnostic/">
+<meta property="og:image" content="https://www.aito.ceo/diagnostic/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.aito.ceo/diagnostic/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,500;112,600;112,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#191B3A;--violet:#5A4FCF;--violet-d:#3F36A8;--lilac:#B5AEFF;
+  --bg:#E9EAEF;--bg2:#F7F7FB;--line:#C9CBDD;--line2:#DDDEEA;
+  --muted:#55597A;--ink2:#3C3F63;
+  --ok:#1F7A4D;--mid:#F0A63C;--ko:#C0392B;
+  --sans:'Archivo','Arial Narrow',Arial,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--navy)}
+h1,h2,h3,p,ul,ol,fieldset,legend{margin:0;padding:0}
+fieldset{border:0;min-width:0}
+h1,h2,h3{font-family:var(--sans);font-stretch:112%;text-wrap:balance}
+a{color:var(--violet)}a:hover{color:var(--violet-d)}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+[hidden]{display:none!important}
+.page{font-family:var(--serif);font-size:18px;line-height:1.55;color:var(--navy);background:var(--bg);min-height:100vh;display:flex;flex-direction:column}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:clamp(20px,5vw,64px);width:100%}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+
+/* En-tête */
+.top{background:var(--navy);color:#F3F3F8}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 28px;padding-block:16px}
+.brand{display:flex;align-items:baseline;gap:14px;color:#F3F3F8;text-decoration:none;padding-block:8px}
+.brand:hover{color:#fff}
+.brand b{font-family:var(--sans);font-stretch:112%;font-weight:700;font-size:30px;line-height:1;letter-spacing:-.01em}
+.brand span{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#C9CBE0}
+.top nav{display:flex;gap:0 24px;font-family:var(--sans);font-weight:500;font-size:15px}
+.top nav a{color:#F3F3F8;text-decoration:none;padding-block:12px}
+.top nav a:hover{color:var(--lilac)}
+
+/* Boutons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:2px;background:var(--navy);color:#fff;font-family:var(--sans);font-stretch:112%;font-weight:600;font-size:17px;text-decoration:none;cursor:pointer}
+.btn:hover{background:#2A2D5A;color:#fff}
+.btn.violet{background:var(--violet)}.btn.violet:hover{background:var(--violet-d)}
+.btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.btn.ghost:hover{background:rgba(25,27,58,.07);color:var(--navy)}
+.btn.light{background:#fff;color:var(--navy)}.btn.light:hover{background:#ECEBFA;color:var(--navy)}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+
+/* Accueil */
+.intro{background:var(--navy);color:#F3F3F8;padding-block:clamp(32px,6vw,80px) clamp(44px,7vw,96px)}
+.intro .wrap{display:flex;flex-direction:column;gap:24px}
+.intro .mono{color:var(--lilac)}
+.intro h1{font-size:clamp(36px,6vw,64px);line-height:1.04;font-weight:700;letter-spacing:-.015em;max-width:15em}
+.lead{font-size:clamp(19px,1.9vw,22px);line-height:1.5;max-width:34em;color:#DDDEEC}
+.facts{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:0 32px;max-width:860px}
+.facts li{padding-block:14px;border-top:1px solid #3A3D66;font-size:17px;line-height:1.4;color:#DDDEEC}
+.facts b{display:block;font-family:var(--sans);font-stretch:112%;font-weight:600;font-size:19px;color:#fff}
+.scale{background:var(--bg2);padding-block:clamp(36px,5vw,64px)}
+.scale .wrap{display:flex;flex-direction:column;gap:20px}
+.scale h2{font-size:clamp(24px,3vw,34px);line-height:1.1;font-weight:700}
+.scale ul{list-style:none;display:flex;flex-direction:column;max-width:40em}
+.scale li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:baseline;padding-block:12px;border-top:1px solid var(--line2);font-size:17px;line-height:1.4}
+.scale li:last-child{border-bottom:1px solid var(--line2)}
+.pts{font-family:var(--mono);font-size:13px;min-width:44px;text-align:center;padding:4px 6px;border-radius:2px;color:#fff}
+.pts.g{background:var(--ok)}.pts.o{background:var(--mid);color:var(--navy)}.pts.r{background:var(--ko)}.pts.n{background:var(--muted)}
+.small{font-size:16px;line-height:1.5;color:var(--ink2);max-width:40em}
+
+/* Étapes */
+.step{padding-block:clamp(28px,5vw,56px) clamp(40px,6vw,72px);flex:1}
+.step .wrap{display:flex;flex-direction:column;gap:22px;max-width:860px}
+.progress{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.progress i{height:5px;background:var(--line);border-radius:1px}
+.progress i.on{background:var(--violet)}
+.step .mono{color:var(--violet)}
+.step h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:700;letter-spacing:-.015em}
+.step h1:focus{outline:none}
+.sub{font-style:italic;color:var(--ink2);font-size:clamp(19px,1.8vw,22px);line-height:1.4}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--violet);padding:16px 18px;display:flex;flex-direction:column;gap:12px;font-size:17px;line-height:1.45}
+.note .btn{align-self:flex-start;min-height:46px;font-size:16px;padding:0 20px}
+.done{font-family:var(--sans);font-weight:500;font-size:15px;color:var(--ok)}
+.items{display:flex;flex-direction:column;gap:14px}
+.item{background:#fff;border:1px solid var(--line);padding:18px clamp(16px,2.4vw,24px);display:flex;flex-direction:column;gap:12px}
+.item legend{float:left;width:100%;font-family:var(--sans);font-stretch:112%;font-weight:600;font-size:20px;line-height:1.2}
+.item .help{clear:both;font-size:16px;line-height:1.4;color:var(--ink2)}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media (min-width:720px){.opts{grid-template-columns:1fr 1.2fr 1fr 1fr}.opt span{white-space:nowrap}}
+.opt{position:relative;display:block}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:2px;background:var(--bg2);font-family:var(--sans);font-weight:500;font-size:15px;line-height:1.2}
+.opt span::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--c)}
+.opt.g{--c:var(--ok)}.opt.o{--c:var(--mid)}.opt.r{--c:var(--ko)}.opt.n{--c:#9A9DB8}
+.opt input:hover+span{border-color:var(--navy)}
+.opt input:focus-visible+span{outline:2px solid var(--violet);outline-offset:2px}
+.opt input:checked+span{background:var(--c);border-color:var(--c);color:#fff}
+.opt.o input:checked+span{color:var(--navy)}
+.opt.n input:checked+span{background:var(--muted);border-color:var(--muted)}
+.opt input:checked+span::before{background:currentColor}
+.stepnav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding-top:6px}
+.left{font-family:var(--mono);font-size:13px;color:var(--muted)}
+
+/* Résultat */
+.score{background:var(--navy);color:#F3F3F8;padding-block:clamp(32px,6vw,72px)}
+.score .wrap{display:flex;flex-direction:column;gap:20px}
+.score .mono{color:var(--lilac)}
+.score h1{font-size:clamp(26px,3.4vw,40px);line-height:1.1;font-weight:700}
+.score h1:focus{outline:none}
+.big{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 28px;font-family:var(--sans);font-stretch:112%;font-weight:700;line-height:.95}
+.big .n20{font-size:clamp(84px,17vw,168px);letter-spacing:-.03em;color:#fff}
+.big .pct{font-size:clamp(34px,6vw,60px);color:var(--lilac)}
+.gauge{max-width:720px}
+.track{height:14px;background:#2E3160;border-radius:1px;overflow:hidden}
+.fill{height:100%;background:var(--violet);width:0;transition:width .7s ease}
+.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:#C9CBE0;padding-top:6px}
+.tally{font-family:var(--sans);font-weight:500;font-size:19px;color:#fff}
+.read{max-width:36em;color:#DDDEEC;font-size:18px}
+.map{background:var(--bg);padding-block:clamp(36px,5vw,64px)}
+.map .wrap{display:flex;flex-direction:column;gap:22px}
+.map h2,.reading h2,.share h2{font-size:clamp(26px,3.2vw,40px);line-height:1.1;font-weight:700;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;gap:14px}
+.card header{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.card h3{font-size:26px;line-height:1.1;font-weight:700}
+.card .who{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.card .dp{font-family:var(--sans);font-stretch:112%;font-weight:700;font-size:26px}
+.card ul{list-style:none;display:flex;flex-direction:column;font-size:16px;line-height:1.3}
+.card li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding-block:10px;border-top:1px solid var(--line2)}
+.chip{display:inline-block;min-width:118px;text-align:center;padding:4px 8px;font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;border-radius:2px;color:#fff}
+.chip.g{background:var(--ok)}.chip.o{background:var(--mid);color:var(--navy)}.chip.r{background:var(--ko)}.chip.n{background:var(--muted)}
+.reading{background:var(--bg2);padding-block:clamp(36px,5vw,64px)}
+.reading .wrap{display:flex;flex-direction:column;gap:18px}
+.reading ul{list-style:none;display:flex;flex-direction:column;max-width:40em}
+.reading li{padding-block:12px;border-top:1px solid var(--line2);font-size:17px;line-height:1.45}
+.reading li:last-child{border-bottom:1px solid var(--line2)}
+.book{background:#EFEEF4;padding-block:clamp(36px,5vw,72px)}
+.book .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:28px 56px;align-items:center}
+.book img{display:block;width:100%;max-width:260px;height:auto;justify-self:center}
+.book .txt{display:flex;flex-direction:column;gap:16px}
+.book .mono{color:var(--violet)}
+.book h2{font-size:clamp(30px,4vw,48px);line-height:1.05;font-weight:700;letter-spacing:-.015em}
+.share{background:var(--violet);color:#fff;padding-block:clamp(36px,5vw,72px)}
+.share .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:28px 56px;align-items:center}
+.share .txt{display:flex;flex-direction:column;gap:18px}
+.share p{max-width:30em}
+.share img{display:block;width:100%;max-width:360px;height:auto;justify-self:center;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.share .btn.ghost{color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+.share .btn.ghost:hover{background:rgba(255,255,255,.14);color:#fff}
+.share a.plain{color:#fff;font-family:var(--sans);font-weight:500;font-size:16px;text-underline-offset:4px}
+
+/* Pied de page */
+.foot{background:var(--navy);color:#C9CBE0;padding-block:28px;margin-top:auto}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;font-size:15px;line-height:1.5}
+.foot a{color:#F3F3F8}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;font-family:var(--sans);font-weight:500;font-size:15px;padding:12px 20px;border-radius:2px;box-shadow:0 8px 28px rgba(0,0,0,.35);z-index:10}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="top">
+<div class="wrap">
+<a class="brand" href="/"><b>AiTo</b><span>Transforming Organisations</span></a>
+<nav aria-label="Liens du site">
+<a href="/#gap-map">Gap Map</a>
+<a href="https://www.le-livre-absorber-ia.aito.ceo/">Le livre</a>
+</nav>
+</div>
+</header>
+
+<noscript><div class="wrap" style="padding-block:40px">Ce diagnostic a besoin de JavaScript pour calculer votre indice.</div></noscript>
+
+<main id="app">
+
+<!-- Accueil -->
+<div id="v-intro">
+<section class="intro">
+<div class="wrap">
+<p class="mono" id="intro-eyebrow">Diagnostic gratuit · AiTo Gap Map</p>
+<h1 id="intro-title">Mesurez l’AI Absorption de votre entreprise en 3 minutes.</h1>
+<p class="lead" id="intro-lead">Vingt indicateurs, quatre dimensions, trois couleurs. Vous repartez avec la Gap Map de votre entreprise et son indice d’absorption, en note sur 20.</p>
+<ul class="facts" id="intro-facts">
+<li><b>Pour dirigeant.e.s et DRH</b>À remplir seul ou à deux, la dimension People revenant au DRH.</li>
+<li><b>Un seul indice</b>Une note et une carte pour toute l’entreprise, quel que soit votre rôle.</li>
+<li><b>Sans inscription</b>Vos réponses restent dans votre navigateur.</li>
+</ul>
+<div class="row"><button class="btn violet" id="start" type="button">Commencer le diagnostic</button></div>
+</div>
+</section>
+<section class="scale">
+<div class="wrap">
+<h2>Une seule question par indicateur&nbsp;: où en êtes-vous de votre cible&nbsp;?</h2>
+<ul>
+<li><span class="pts g">1</span><span><b>Cible atteinte.</b> L’indicateur est au vert.</span></li>
+<li><span class="pts o">0,5</span><span><b>Chantiers ouverts.</b> La cible n’est pas atteinte, mais le travail est lancé.</span></li>
+<li><span class="pts r">0</span><span><b>Rien de lancé.</b> La cible n’est pas atteinte et aucun chantier n’est ouvert.</span></li>
+<li><span class="pts n">0</span><span><b>Je ne sais pas.</b> Compte comme un rouge&nbsp;: ce que la direction ne mesure pas, elle ne le pilote pas.</span></li>
+</ul>
+<p class="small">L’indice additionne ces notes sur les vingt indicateurs. C’est la notation du livre «&nbsp;Absorber l’IA&nbsp;», appliquée ici sur votre déclaration.</p>
+</div>
+</section>
+</div>
+
+<!-- Étapes -->
+<section class="step" id="v-step" hidden>
+<div class="wrap">
+<div class="progress" id="progress" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<p class="mono" id="step-eyebrow"></p>
+<h1 id="step-title" tabindex="-1"></h1>
+<p class="sub" id="step-sub"></p>
+<div class="note" id="drh-note" hidden>
+<p id="drh-note-text"></p>
+<button class="btn violet" id="invite" type="button">Envoyer à mon ou ma DRH</button>
+<p class="done" id="invite-done" hidden>Lien prêt. Votre DRH complétera la dimension People et verra la carte entière.</p>
+</div>
+<div class="items" id="items"></div>
+<div class="stepnav">
+<button class="btn ghost" id="prev" type="button">Précédent</button>
+<span class="left" id="left" aria-live="polite"></span>
+<button class="btn" id="next" type="button">Suivant</button>
+</div>
+</div>
+</section>
+
+<!-- Résultat -->
+<div id="v-result" hidden>
+<section class="score">
+<div class="wrap">
+<p class="mono" id="res-eyebrow">Indice d’absorption de l’entreprise</p>
+<h1 id="res-title" tabindex="-1">Votre Gap Map, votre indice.</h1>
+<div class="big"><span class="n20" id="res-note"></span><span class="pct" id="res-pct"></span></div>
+<div class="gauge" aria-hidden="true">
+<div class="track"><div class="fill" id="res-fill"></div></div>
+<div class="ticks"><span>0</span><span>5</span><span>10</span><span>15</span><span>20</span></div>
+</div>
+<p class="tally" id="res-tally"></p>
+<p class="read" id="res-read"></p>
+<p class="read" id="res-unknown" hidden></p>
+<div class="row" id="res-own" hidden><button class="btn light" id="own" type="button">Faire le diagnostic de mon entreprise</button></div>
+</div>
+</section>
+
+<section class="map">
+<div class="wrap">
+<h2>Quatre dimensions, vingt indicateurs, une seule carte.</h2>
+<div class="grid" id="grid"></div>
+</div>
+</section>
+
+<section class="reading">
+<div class="wrap">
+<h2>Pour bien lire l’indice</h2>
+<ul>
+<li><b>C’est une première lecture.</b> Elle repose sur votre déclaration, pas sur des valeurs mesurées et des cibles écrites.</li>
+<li><b>Il suit une tendance.</b> Refaites le diagnostic chaque trimestre&nbsp;: un indice qui monte dit que l’entreprise absorbe.</li>
+<li><b>Il ne compare pas deux entreprises.</b> Chacune fixe ses propres cibles.</li>
+<li><b>Il ne remplace pas la carte.</b> Deux entreprises au même indice peuvent avoir des profils opposés.</li>
+</ul>
+</div>
+</section>
+
+<section class="book">
+<div class="wrap">
+<img src="../livre-3d.jpg" width="900" height="1236" alt="Couverture du livre Absorber l’IA, de Franck Bennardi" onerror="this.remove()">
+<div class="txt">
+<p class="mono">La suite</p>
+<h2>Faire passer chaque indicateur au vert.</h2>
+<p>Le livre «&nbsp;Absorber l’IA&nbsp;» de Franck Bennardi explique comment fixer une cible à chaque indicateur, ouvrir les chantiers qui le font bouger et suivre l’indice d’un trimestre à l’autre.</p>
+<div class="row"><a class="btn" href="https://www.le-livre-absorber-ia.aito.ceo/">Découvrir le livre</a></div>
+</div>
+</div>
+</section>
+
+<section class="share">
+<div class="wrap">
+<div class="txt">
+<h2 id="share-title">Faites circuler la carte.</h2>
+<p id="share-text">Envoyez-la à votre comité de direction ou à votre DRH&nbsp;: le lien ouvre cette même carte, avec le même indice.</p>
+<div class="row">
+<button class="btn light" id="share-map" type="button">Envoyer la carte</button>
+<button class="btn ghost" id="share-img" type="button">Enregistrer l’image</button>
+</div>
+<div class="row">
+<a class="plain" id="share-in" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.aito.ceo%2Fdiagnostic%2F" target="_blank" rel="noopener">Partager le diagnostic sur LinkedIn</a>
+<a class="plain" id="restart" href="#">Refaire le diagnostic</a>
+</div>
+</div>
+<img id="card-img" alt="" width="1080" height="1080" hidden>
+</div>
+</section>
+</div>
+
+</main>
+
+<footer class="foot">
+<div class="wrap">
+<span>AiTo · Nice, France 🇫🇷 · <a href="mailto:hello@aito.ceo">hello@aito.ceo</a></span>
+<span>Vos réponses restent dans votre navigateur et dans les liens que vous partagez. Rien n’est envoyé à AiTo.</span>
+</div>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var NB = '\u00a0';
+  var DIMS = [
+    { name: 'Finance', owner: 'DAF', q: 'L’IA crée-t-elle une valeur mesurable' + NB + '?', items: [
+      ['ROI des projets IA', 'Ce que vos projets IA rapportent, comparé à ce qu’ils coûtent.'],
+      ['Coût IA / chiffre d’affaires', 'La part du chiffre d’affaires consacrée à l’IA.'],
+      ['Budget IA engagé', 'Le budget réellement engagé, pas seulement voté.'],
+      ['Productivité valorisée', 'Les gains de temps traduits en euros.'],
+      ['Coût des anciens logiciels évité', 'Les dépenses de licences et de maintenance supprimées grâce à l’IA.']
+    ] },
+    { name: 'Business', owner: 'Directeur commercial', q: 'Les clients voient-ils la différence' + NB + '?', items: [
+      ['Chiffre d’affaires influencé par l’IA', 'La part des ventes où l’IA a joué un rôle.'],
+      ['Offres augmentées par l’IA', 'Les produits et services enrichis par l’IA.'],
+      ['Satisfaction client', 'Ce que vos clients disent du service, mesuré par exemple par le NPS.'],
+      ['Délai de mise sur le marché', 'Le temps entre une idée et sa mise en vente.'],
+      ['Cas d’usage en production', 'Les usages de l’IA sortis du test et utilisés chaque jour.']
+    ] },
+    { name: 'Opérations', owner: 'DSI', q: 'L’IA tourne-t-elle en production, en conformité' + NB + '?', items: [
+      ['Processus automatisés', 'La part des processus confiés, en tout ou partie, à l’IA.'],
+      ['Agents IA en production', 'Les agents qui travaillent réellement, chacun avec un responsable.'],
+      ['Anciens logiciels migrés', 'La part du parc logiciel modernisée avec l’IA.'],
+      ['Conformité réglementaire', 'Vos usages de l’IA sont audités, AI Act et RGPD compris.'],
+      ['Données exploitables', 'La part de vos données que l’IA peut utiliser, propres et accessibles.']
+    ] },
+    { name: 'People', owner: 'DRH', q: 'L’équipe travaille-t-elle autrement' + NB + '?', items: [
+      ['Équipes formées', 'La part des collaborateurs formés à l’IA dans leur métier.'],
+      ['Adoption active', 'Celles et ceux qui s’en servent chaque semaine dans leur travail.'],
+      ['Cercles humain-IA', 'Les équipes de personnes et d’agents réunies autour d’un résultat dû au client.'],
+      ['Compétences IA clés', 'Les compétences critiques sont identifiées et pourvues.'],
+      ['Sponsor et gouvernance', 'Un membre de la direction porte le sujet, avec des règles de décision.']
+    ] }
+  ];
+  var OPTS = [
+    { c: 'g', label: 'Cible atteinte', pts: 1 },
+    { c: 'o', label: 'Chantiers ouverts', pts: 0.5 },
+    { c: 'r', label: 'Rien de lancé', pts: 0 },
+    { c: 'n', label: 'Je ne sais pas', pts: 0 }
+  ];
+  var PTS = { g: 1, o: 0.5, r: 0, n: 0 };
+  var CHIP = { g: 'Cible atteinte', o: 'Chantiers ouverts', r: 'Rien de lancé', n: 'Non mesuré' };
+  var KEY = 'aito-diagnostic';
+  var PUBLIC = 'https://www.aito.ceo/diagnostic/';
+  var BASE = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : PUBLIC;
+
+  var answers = [];
+  for (var a = 0; a < 20; a++) answers.push(null);
+  var mode = 'solo';      // 'solo' : parcours complet · 'drh' : invité par le dirigeant · 'shared' : carte reçue
+  var step = 0;
+  var cardBlob = null;
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function fr(x) { return String(x).replace('.', ','); }
+  function plural(n, one, many) { return n + NB + (n > 1 ? many : one); }
+
+  /* Mémoire du navigateur : un simple confort, jamais indispensable */
+  function save() {
+    if (mode !== 'solo') return;
+    try { localStorage.setItem(KEY, encode(answers, 20)); } catch (e) {}
+  }
+  function restore() {
+    try {
+      var s = localStorage.getItem(KEY);
+      if (s && /^[gorn-]{20}$/.test(s)) decode(s);
+    } catch (e) {}
+  }
+  function forget() { try { localStorage.removeItem(KEY); } catch (e) {} }
+
+  function encode(arr, n) {
+    var s = '';
+    for (var i = 0; i < n; i++) s += arr[i] || '-';
+    return s;
+  }
+  function decode(s) {
+    for (var i = 0; i < s.length; i++) answers[i] = s[i] === '-' ? null : s[i];
+  }
+  function countAnswered(from, to) {
+    var n = 0;
+    for (var i = from; i < to; i++) if (answers[i]) n++;
+    return n;
+  }
+  function firstOpenStep() {
+    for (var d = 0; d < 4; d++) if (countAnswered(d * 5, d * 5 + 5) < 5) return d;
+    return 3;
+  }
+
+  function show(view) {
+    $('v-intro').hidden = view !== 'intro';
+    $('v-step').hidden = view !== 'step';
+    $('v-result').hidden = view !== 'result';
+    window.scrollTo(0, 0);
+  }
+  function setHash(h) {
+    try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch (e) {}
+  }
+
+  /* ---------- Étapes ---------- */
+  function renderStep() {
+    var dim = DIMS[step];
+    var bars = $('progress').children;
+    for (var b = 0; b < 4; b++) bars[b].className = b <= step ? 'on' : '';
+    $('step-eyebrow').textContent = 'Dimension ' + (step + 1) + ' sur 4 · Responsable' + NB + ': ' + dim.owner;
+    $('step-title').textContent = dim.name;
+    $('step-sub').textContent = dim.q;
+
+    var note = $('drh-note');
+    if (step === 3 && mode === 'solo') {
+      note.hidden = false;
+      $('drh-note-text').textContent = 'Cette dimension est celle de votre DRH. Répondez vous-même, ou envoyez-lui le lien' + NB + ': vos quinze premières réponses le suivent, il ou elle complète la carte.';
+      $('invite').hidden = false;
+    } else if (step === 3 && mode === 'drh') {
+      note.hidden = false;
+      $('drh-note-text').textContent = 'Finance, Business et Opérations sont déjà remplies. Il vous reste ces cinq indicateurs, puis vous verrez la carte entière et l’indice de l’entreprise.';
+      $('invite').hidden = true;
+    } else {
+      note.hidden = true;
+    }
+    $('invite-done').hidden = true;
+
+    var box = $('items');
+    box.textContent = '';
+    dim.items.forEach(function (it, k) {
+      var idx = step * 5 + k;
+      var fs = el('fieldset', 'item');
+      fs.appendChild(el('legend', null, it[0]));
+      fs.appendChild(el('p', 'help', it[1]));
+      var opts = el('div', 'opts');
+      OPTS.forEach(function (o) {
+        var lab = el('label', 'opt ' + o.c);
+        var inp = document.createElement('input');
+        inp.type = 'radio';
+        inp.name = 'q' + idx;
+        inp.value = o.c;
+        inp.checked = answers[idx] === o.c;
+        inp.addEventListener('change', function () {
+          answers[idx] = o.c;
+          save();
+          updateNav();
+        });
+        lab.appendChild(inp);
+        lab.appendChild(el('span', null, o.label));
+        opts.appendChild(lab);
+      });
+      fs.appendChild(opts);
+      box.appendChild(fs);
+    });
+
+    $('prev').textContent = step === 0 ? 'Retour' : 'Précédent';
+    $('next').textContent = step === 3 ? 'Voir mon indice' : 'Suivant';
+    updateNav();
+    show('step');
+    $('step-title').focus({ preventScroll: true });
+  }
+  function updateNav() {
+    var missing = 5 - countAnswered(step * 5, step * 5 + 5);
+    $('next').disabled = missing > 0;
+    $('left').textContent = missing > 0 ? 'Encore ' + plural(missing, 'indicateur', 'indicateurs') : '';
+  }
+
+  /* ---------- Résultat ---------- */
+  function compute() {
+    var total = 0, tally = { g: 0, o: 0, r: 0, n: 0 }, dims = [];
+    for (var d = 0; d < 4; d++) {
+      var sum = 0;
+      for (var k = 0; k < 5; k++) {
+        var c = answers[d * 5 + k] || 'n';
+        sum += PTS[c];
+        tally[c]++;
+      }
+      total += sum;
+      dims.push({ name: DIMS[d].name, pts: sum, pct: sum * 20 });
+    }
+    return { note: total, pct: total * 5, tally: tally, dims: dims };
+  }
+  function listNames(arr) {
+    if (arr.length === 1) return arr[0];
+    return arr.slice(0, -1).join(', ') + ' et ' + arr[arr.length - 1];
+  }
+  function readingText(r) {
+    var max = -1, min = 101;
+    r.dims.forEach(function (d) { max = Math.max(max, d.pct); min = Math.min(min, d.pct); });
+    if (max === min) return 'Les quatre dimensions en sont au même point' + NB + ': ' + fr(max) + NB + '%.';
+    var top = r.dims.filter(function (d) { return d.pct === max; }).map(function (d) { return d.name; });
+    var low = r.dims.filter(function (d) { return d.pct === min; }).map(function (d) { return d.name; });
+    return (top.length > 1 ? 'Les dimensions les plus avancées' + NB + ': ' : 'La dimension la plus avancée' + NB + ': ') +
+      listNames(top) + ' (' + fr(max) + NB + '%). ' +
+      (low.length > 1 ? 'Celles qui retiennent les autres' + NB + ': ' : 'Celle qui retient les autres' + NB + ': ') +
+      listNames(low) + ' (' + fr(min) + NB + '%).';
+  }
+  function renderResult() {
+    var r = compute();
+    var reds = r.tally.r + r.tally.n;
+    $('res-note').textContent = fr(r.note) + '/20';
+    $('res-pct').textContent = fr(r.pct) + NB + '%';
+    $('res-tally').textContent = plural(r.tally.g, 'vert', 'verts') + ', ' + r.tally.o + NB + 'orange, ' +
+      plural(reds, 'rouge', 'rouges') + NB + ': ' + fr(r.note) + NB + (r.note >= 2 ? 'points' : 'point') + ' sur 20.';
+    $('res-read').textContent = readingText(r);
+    var unk = $('res-unknown');
+    if (r.tally.n > 0) {
+      unk.hidden = false;
+      unk.textContent = 'Vous avez répondu «' + NB + 'je ne sais pas' + NB + '» à ' + plural(r.tally.n, 'indicateur', 'indicateurs') +
+        ', ' + (r.tally.n > 1 ? 'comptés comme rouges' : 'compté comme rouge') + '. Ce que la direction ne mesure pas, elle ne le pilote pas.';
+    } else {
+      unk.hidden = true;
+    }
+
+    var shared = mode === 'shared';
+    $('res-eyebrow').textContent = shared ? 'Carte partagée · Indice d’absorption de l’entreprise' : 'Indice d’absorption de l’entreprise';
+    $('res-title').textContent = shared ? 'La Gap Map que l’on vous a envoyée.' : 'Votre Gap Map, votre indice.';
+    $('res-own').hidden = !shared;
+    if (mode === 'drh') {
+      $('share-title').textContent = 'Renvoyez la carte à votre dirigeant.e.';
+      $('share-text').textContent = 'La dimension People est complétée. Le lien ouvre cette même carte, avec l’indice de l’entreprise.';
+    } else {
+      $('share-title').textContent = 'Faites circuler la carte.';
+      $('share-text').textContent = 'Envoyez-la à votre comité de direction ou à votre DRH' + NB + ': le lien ouvre cette même carte, avec le même indice.';
+    }
+
+    var grid = $('grid');
+    grid.textContent = '';
+    DIMS.forEach(function (dim, d) {
+      var card = el('article', 'card');
+      var head = el('header');
+      var left = el('div');
+      left.appendChild(el('h3', null, dim.name));
+      left.appendChild(el('p', 'who', dim.owner));
+      head.appendChild(left);
+      head.appendChild(el('span', 'dp', fr(r.dims[d].pct) + NB + '%'));
+      card.appendChild(head);
+      var ul = el('ul');
+      dim.items.forEach(function (it, k) {
+        var c = answers[d * 5 + k] || 'n';
+        var li = el('li');
+        li.appendChild(el('span', null, it[0]));
+        li.appendChild(el('span', 'chip ' + c, CHIP[c]));
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+      grid.appendChild(card);
+    });
+
+    show('result');
+    $('res-title').focus({ preventScroll: true });
+    $('res-fill').style.width = '0';
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { $('res-fill').style.width = r.pct + '%'; });
+    });
+    prepareCard(r);
+  }
+
+  /* ---------- Image à partager ---------- */
+  function prepareCard(r) {
+    cardBlob = null;
+    $('card-img').hidden = true;
+    var go = function () {
+      try {
+        var cv = drawCard(r);
+        cv.toBlob(function (b) {
+          if (!b) return;
+          cardBlob = b;
+          var img = $('card-img');
+          if (img.src && img.src.indexOf('blob:') === 0) URL.revokeObjectURL(img.src);
+          img.src = URL.createObjectURL(b);
+          img.alt = 'Indice d’absorption de l’IA : ' + fr(r.note) + ' sur 20, soit ' + fr(r.pct) + ' %';
+          img.hidden = false;
+        }, 'image/png');
+      } catch (e) {}
+    };
+    if (document.fonts && document.fonts.load) {
+      Promise.all([
+        document.fonts.load('700 100px Archivo'),
+        document.fonts.load('600 30px Archivo'),
+        document.fonts.load('500 20px "IBM Plex Mono"')
+      ]).then(go, go);
+    } else {
+      go();
+    }
+  }
+  function drawCard(r) {
+    var W = 1080, H = 1080, M = 72;
+    var cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var x = cv.getContext('2d');
+    var SANS = 'Archivo, "Arial Narrow", Arial, sans-serif';
+    var MONO = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
+    function spacing(v) { if ('letterSpacing' in x) x.letterSpacing = v; }
+    if ('fontStretch' in x) x.fontStretch = 'semi-expanded';
+
+    x.fillStyle = '#191B3A'; x.fillRect(0, 0, W, H);
+    x.textBaseline = 'alphabetic';
+
+    x.fillStyle = '#F3F3F8'; x.font = '700 60px ' + SANS; spacing('0px');
+    x.fillText('AiTo', M, 128);
+    var wm = x.measureText('AiTo').width;
+    x.fillStyle = '#C9CBE0'; x.font = '500 21px ' + MONO; spacing('2.5px');
+    x.fillText('TRANSFORMING ORGANISATIONS', M + wm + 26, 126);
+
+    x.fillStyle = '#B5AEFF'; x.font = '500 25px ' + MONO; spacing('3px');
+    x.fillText('INDICE D’ABSORPTION DE L’IA', M, 262);
+
+    spacing('0px');
+    x.fillStyle = '#FFFFFF'; x.font = '700 250px ' + SANS;
+    x.fillText(fr(r.note) + '/20', M - 8, 490);
+    x.textAlign = 'right';
+    x.fillStyle = '#B5AEFF'; x.font = '700 76px ' + SANS;
+    x.fillText(fr(r.pct) + NB + '%', W - M, 490);
+    x.textAlign = 'left';
+
+    x.fillStyle = '#2E3160'; x.fillRect(M, 540, W - 2 * M, 18);
+    x.fillStyle = '#5A4FCF'; x.fillRect(M, 540, (W - 2 * M) * r.pct / 100, 18);
+
+    var y = 652;
+    r.dims.forEach(function (d) {
+      x.fillStyle = '#F3F3F8'; x.font = '600 36px ' + SANS;
+      x.fillText(d.name, M, y);
+      x.fillStyle = '#2E3160'; x.fillRect(360, y - 22, 500, 16);
+      x.fillStyle = '#B5AEFF'; x.fillRect(360, y - 22, 500 * d.pct / 100, 16);
+      x.textAlign = 'right';
+      x.fillStyle = '#F3F3F8'; x.font = '500 30px ' + MONO;
+      x.fillText(fr(d.pct) + NB + '%', W - M, y);
+      x.textAlign = 'left';
+      y += 66;
+    });
+
+    x.fillStyle = '#3A3D66'; x.fillRect(M, 912, W - 2 * M, 1);
+    x.fillStyle = '#FFFFFF'; x.font = '600 34px ' + SANS;
+    x.fillText('La Gap Map de votre entreprise en 3 minutes', M, 972);
+    x.fillStyle = '#B5AEFF'; x.font = '500 25px ' + MONO; spacing('1px');
+    x.fillText('www.aito.ceo/diagnostic', M, 1020);
+    return cv;
+  }
+
+  /* ---------- Partage ---------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var t = document.querySelector('.toast');
+    if (!t) { t = el('div', 'toast'); t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.hidden = true; }, 2600);
+  }
+  function copy(text, done) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+  function shareLink(title, text, url, after) {
+    if (navigator.share) {
+      navigator.share({ title: title, text: text, url: url }).then(function () { if (after) after(); }, function () {});
+    } else {
+      copy(text + ' ' + url, function (ok) {
+        toast(ok ? 'Lien copié. Collez-le dans un e-mail ou un message.' : 'Copie impossible : ' + url);
+        if (ok && after) after();
+      });
+    }
+  }
+
+  /* ---------- Démarrage et actions ---------- */
+  function startFresh() {
+    for (var i = 0; i < 20; i++) answers[i] = null;
+    mode = 'solo';
+    forget();
+    setHash('');
+    setIntro();
+    show('intro');
+  }
+  function setIntro() {
+    if (mode === 'drh') {
+      $('intro-eyebrow').textContent = 'AiTo Gap Map · Votre dirigeant.e vous passe la main';
+      $('intro-title').textContent = 'Il reste la dimension People. C’est la vôtre.';
+      $('intro-lead').textContent = 'Finance, Business et Opérations sont déjà remplies. Complétez les cinq indicateurs People, en une minute, pour voir la Gap Map entière et l’indice d’absorption de l’entreprise.';
+      $('intro-facts').hidden = true;
+      $('start').textContent = 'Compléter la dimension People';
+    } else {
+      $('intro-eyebrow').textContent = 'Diagnostic gratuit · AiTo Gap Map';
+      $('intro-title').textContent = 'Mesurez l’AI Absorption de votre entreprise en 3 minutes.';
+      $('intro-lead').textContent = 'Vingt indicateurs, quatre dimensions, trois couleurs. Vous repartez avec la Gap Map de votre entreprise et son indice d’absorption, en note sur 20.';
+      $('intro-facts').hidden = false;
+      $('start').textContent = countAnswered(0, 20) > 0 ? 'Reprendre le diagnostic' : 'Commencer le diagnostic';
+    }
+  }
+
+  $('start').addEventListener('click', function () {
+    step = mode === 'drh' ? 3 : firstOpenStep();
+    renderStep();
+  });
+  $('prev').addEventListener('click', function () {
+    if (step === 0) { setIntro(); show('intro'); return; }
+    step--; renderStep();
+  });
+  $('next').addEventListener('click', function () {
+    if (countAnswered(step * 5, step * 5 + 5) < 5) return;
+    if (step < 3) { step++; renderStep(); return; }
+    setHash('r=' + encode(answers, 20));
+    renderResult();
+  });
+  $('invite').addEventListener('click', function () {
+    var url = BASE + '#i=' + encode(answers, 15);
+    shareLink('Notre Gap Map : la dimension People',
+      'J’ai rempli trois dimensions de notre Gap Map IA : Finance, Business et Opérations. Il reste People, celle des RH : cinq indicateurs, une minute.',
+      url, function () { $('invite-done').hidden = false; });
+  });
+  $('share-map').addEventListener('click', function () {
+    var r = compute();
+    shareLink('Notre Gap Map et notre indice d’absorption de l’IA',
+      'Notre indice d’absorption de l’IA : ' + fr(r.note) + '/20. La carte complète, dimension par dimension :',
+      BASE + '#r=' + encode(answers, 20));
+  });
+  $('share-img').addEventListener('click', function () {
+    if (!cardBlob) { toast('L’image se prépare, réessayez dans un instant.'); return; }
+    var name = 'indice-absorption-ia.png';
+    var file = null;
+    try { file = new File([cardBlob], name, { type: 'image/png' }); } catch (e) {}
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], text: 'Mesurez l’AI Absorption de votre entreprise en 3 minutes : ' + PUBLIC }).catch(function () {});
+      return;
+    }
+    var link = document.createElement('a');
+    link.href = URL.createObjectURL(cardBlob);
+    link.download = name;
+    document.body.appendChild(link); link.click(); document.body.removeChild(link);
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 4000);
+  });
+  $('restart').addEventListener('click', function (e) { e.preventDefault(); startFresh(); });
+  $('own').addEventListener('click', startFresh);
+
+  function boot() {
+    var h = location.hash.replace(/^#/, '');
+    var m;
+    if ((m = /^r=([gorn]{20})$/.exec(h))) {
+      var mine = null;
+      try { mine = localStorage.getItem(KEY); } catch (e) {}
+      decode(m[1]);
+      mode = mine === m[1] ? 'solo' : 'shared';
+      renderResult();
+      return;
+    }
+    if ((m = /^i=([gorn]{15})$/.exec(h))) {
+      decode(m[1]);
+      mode = 'drh';
+      setIntro();
+      show('intro');
+      return;
+    }
+    restore();
+    setIntro();
+    show('intro');
+  }
+  window.addEventListener('hashchange', function () {
+    var h = location.hash.replace(/^#/, '');
+    if (/^(r=[gorn]{20}|i=[gorn]{15})$/.test(h)) { for (var i = 0; i < 20; i++) answers[i] = null; boot(); }
+  });
+  boot();
+})();
+</script>
+</body>
+</html>
